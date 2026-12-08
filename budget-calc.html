@@ -100,5 +100,19 @@
     }
     calcBudget();
   </script>
+  <script src="/i18n.js"></script>
+<script>
+  let currentLang = getSiteLang();
+  function onSiteLangChange(lang) {
+    currentLang = setSiteLang(lang);
+    applySiteI18n(currentLang);
+    if (typeof calcSub === "function") { calcSub(); calcInst(); }
+    if (typeof calcSplit === "function") { calcSplit(); }
+    if (typeof calcBudget === "function") { calcBudget(); }
+    if (typeof renderEmojis === "function") { renderEmojis(); }
+    if (typeof renderPost === "function") { renderPost(); }
+  }
+  applySiteI18n(currentLang);
+</script>
 </body>
 </html>
