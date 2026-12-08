@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚖️ 帳務與費用分攤試算｜合租水電、聚餐與比例分算</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.75; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .nav-wrap { max-width: 860px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-size: 18px; font-weight: 800; color: #0f172a; text-decoration: none; }
+    .nav-links a { color: #334155; text-decoration: none; font-weight: 600; font-size: 14px; margin-left: 12px; }
+    main { max-width: 860px; margin: 28px auto 48px; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 26px; }
+    h1 { margin: 0 0 6px; font-size: 25px; color: #0f172a; }
+    .sub { margin: 0 0 18px; color: #64748b; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 14px; font-weight: 700; margin-top: 10px; color: #334155; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 18px; padding: 10px 18px; background: #0f172a; color: #fff; border: 0; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .result { margin-top: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; }
+    .row:last-child { border-bottom: 0; font-weight: 800; color: #059669; font-size: 17px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">💡 生活帳務與決策筆記</a>
+      <nav class="nav-links">
+        <a href="/">📚 首頁</a>
+        <a href="/sub-calc.html">🧮 訂閱分期</a>
+        <a href="/budget-calc.html">🗺️ 旅遊預算</a>
+        <a href="/age-calc.html">🎂 年齡計算</a>
+        <a href="/emoji-picker.html">😀 Emoji</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>⚖️ 帳務與費用分攤試算</h1>
+      <p class="sub">支援「固定共同費用平均分攤」＋「變動／高耗電費用依比例分算」，適合合租水電、家庭帳單或聚餐分帳。</p>
+
+      <div class="grid">
+        <div>
+          <label for="baseBill">固定／共同帳單總額（元，如網路、水費）</label>
+          <input id="baseBill" type="number" value="1800" min="0" step="50" />
+        </div>
+        <div>
+          <label for="peopleCount">共同分攤人數</label>
+          <input id="peopleCount" type="number" value="2" min="1" max="50" step="1" />
+        </div>
+        <div>
+          <label for="varBill">變動／高耗電帳單總額（元，如冷氣電費）</label>
+          <input id="varBill" type="number" value="2400" min="0" step="50" />
+        </div>
+        <div>
+          <label for="aSharePct">A 方負擔變動費用比例（%，B 方自動為其餘比例）</label>
+          <input id="aSharePct" type="number" value="60" min="0" max="100" step="5" />
+        </div>
+      </div>
+
+      <button type="button" onclick="calcSplit()">立即計算分攤</button>
+      <div class="result" id="splitResult"></div>
+    </div>
+  </main>
+
+  <script>
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    function calcSplit() {
+      const base = Number(document.getElementById("baseBill").value) || 0;
+      const people = Math.max(1, Number(document.getElementById("peopleCount").value) || 1);
+      const variable = Number(document.getElementById("varBill").value) || 0;
+      const pctA = Math.min(100, Math.max(0, Number(document.getElementById("aSharePct").value) || 0));
+      const pctB = 100 - pctA;
+
+      const baseEach = base / people;
+      const aTotal = baseEach + variable * (pctA / 100);
+      const bTotal = people >= 2 ? baseEach + variable * (pctB / 100) : 0;
+
+      document.getElementById("splitResult").innerHTML = `
+        <div class="row"><span>共同帳單每人平均</span><span>${fmt(baseEach)} / 人</span></div>
+        <div class="row"><span>A 方應付總額（含變動 ${pctA}%）</span><span>${fmt(aTotal)}</span></div>
+        ${people >= 2 ? `<div class="row"><span>B 方應付總額（含變動 ${pctB}%）</span><span>${fmt(bTotal)}</span></div>` : ""}
+        <div class="row"><span>本帳單合計</span><span>${fmt(base + variable)}</span></div>
+      `;
+    }
+    calcSplit();
+  </script>
+</body>
+</html>
