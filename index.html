@@ -94,10 +94,27 @@
       padding: 28px;
       margin-bottom: 22px;
     }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
     .hero h1 {
-      margin: 0 0 10px;
+      margin: 0;
       font-size: 28px;
       color: #0f172a;
+    }
+    .lang-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
     .hero p {
       margin: 0 0 18px;
@@ -267,7 +284,7 @@
           <a href="/emoji-picker.html" data-i18n="navEmoji">😀 Emoji 大全</a>
           <a href="/about.html" data-i18n="navAbout">🛡️ 關於與隱私</a>
         </nav>
-        <select id="siteLangSelect" class="lang-select" aria-label="Language / 語言" onchange="switchLang(this.value)">
+        <select id="siteLangSelect" class="lang-select" aria-label="Language / 語言">
           <option value="zh-Hant">繁體中文</option>
           <option value="en">English</option>
           <option value="ja">日本語</option>
@@ -278,13 +295,16 @@
 
   <main>
     <section class="hero">
-      <h1 data-i18n="homeH1">✨ 日常花費、合租分帳與旅遊預算，先算清楚再決定</h1>
+      <div class="hero-top">
+        <h1 data-i18n="homeH1">✨ 日常花費、合租分帳與旅遊預算，先算清楚再決定</h1>
+        <span class="lang-badge" id="langBadge">🌐 繁體中文</span>
+      </div>
       <p data-i18n="homeSub">用簡單好懂的指南與純前端小工具，陪你拆解訂閱制年化成本、零利率分期細節、水電分攤方式與出國預算抓法，讓每一分錢都花得更自在。</p>
       <div class="filter-bar" role="group" aria-label="文章分類篩選">
-        <button type="button" class="filter-btn active" data-cat="all" onclick="setCategory('all', this)" data-i18n="catAll">✨ 全部文章</button>
-        <button type="button" class="filter-btn" data-cat="spending" onclick="setCategory('spending', this)" data-i18n="catSpending">🛍️ 消費決策</button>
-        <button type="button" class="filter-btn" data-cat="splitting" onclick="setCategory('splitting', this)" data-i18n="catSplitting">🧾 帳務分攤</button>
-        <button type="button" class="filter-btn" data-cat="travel" onclick="setCategory('travel', this)" data-i18n="catTravel">🧳 旅遊生活</button>
+        <button type="button" class="filter-btn active" data-cat="all" data-i18n="catAll">✨ 全部文章</button>
+        <button type="button" class="filter-btn" data-cat="spending" data-i18n="catSpending">🛍️ 消費決策</button>
+        <button type="button" class="filter-btn" data-cat="splitting" data-i18n="catSplitting">🧾 帳務分攤</button>
+        <button type="button" class="filter-btn" data-cat="travel" data-i18n="catTravel">🧳 旅遊生活</button>
       </div>
     </section>
 
@@ -340,225 +360,259 @@
   </footer>
 
   <script>
-    const DICT = {
-      "zh-Hant": {
-        homeTitle: "💡 生活帳務與決策筆記｜消費選擇、費用分攤與旅遊預算指南",
-        brand: "💡 生活帳務與決策筆記",
-        navHome: "📚 全部指南",
-        navSub: "🧮 訂閱分期試算",
-        navSplit: "⚖️ 費用分攤試算",
-        navBudget: "🗺️ 旅遊預算試算",
-        navAge: "🎂 年齡計算器",
-        navEmoji: "😀 Emoji 大全",
-        navAbout: "🛡️ 關於與隱私",
-        homeH1: "✨ 日常花費、合租分帳與旅遊預算，先算清楚再決定",
-        homeSub: "用簡單好懂的指南與純前端小工具，陪你拆解訂閱制年化成本、零利率分期細節、水電分攤方式與出國預算抓法，讓每一分錢都花得更自在。",
-        catAll: "✨ 全部文章",
-        catSpending: "🛍️ 消費決策",
-        catSplitting: "🧾 帳務分攤",
-        catTravel: "🧳 旅遊生活",
-        toolsTitle: "🧰 實用生活小工具",
-        toolSubTitle: "🧮 訂閱與分期成本試算",
-        toolSubDesc: "看懂月費年化總額與每次使用成本",
-        toolSplitTitle: "⚖️ 帳務與費用分攤試算",
-        toolSplitDesc: "快速計算合租、聚餐或家用分算金額",
-        toolBudgetTitle: "🗺️ 旅遊與日常預算試算",
-        toolBudgetDesc: "抓出硬成本、日額花費與彈性預備金",
-        toolAgeTitle: "🎂 西元／民國年齡計算器",
-        toolAgeDesc: "雙向換算曆法、算精準實歲與下次生日倒數",
-        toolEmojiTitle: "😀 Emoji 大全一鍵複製",
-        toolEmojiDesc: "分類瀏覽與一鍵複製常用 Emoji",
-        adSlot: "📢 側邊廣告版位預留區",
-        disclaimerTitle: "📌 網站聲明",
-        disclaimerBody: "本站文章與計算工具皆為生活決策與估算參考，實際金額、費率與合約條款仍以各平台、店家或官方公告為準。",
-        footerCopy: "© 2026 生活帳務與決策筆記 · 🔒 所有試算皆於瀏覽器本機運算不留存資料",
-        footerAbout: "關於本站",
-        footerPrivacy: "隱私權政策",
-        footerContact: "聯絡我們",
-        readMore: "查看試算與指南 →",
-        catLabels: { spending: "🛍️ 消費決策", splitting: "🧾 帳務分攤", travel: "🧳 旅遊生活" }
-      },
-      "en": {
-        homeTitle: "💡 Daily Life & Decisions | Subscriptions, Split Bills, Travel & Tools",
-        brand: "💡 Daily Life & Decisions",
-        navHome: "📚 All Guides",
-        navSub: "🧮 Sub & Installment",
-        navSplit: "⚖️ Split Bill",
-        navBudget: "🗺️ Trip Budget",
-        navAge: "🎂 Age Calc",
-        navEmoji: "😀 Emoji Hub",
-        navAbout: "🛡️ About & Privacy",
-        homeH1: "✨ Calculate Everyday Spend, Shared Bills & Trip Budgets First",
-        homeSub: "Clear guides and browser calculators for annualized subscriptions, installments, shared utilities, travel budgets, age conversion, and emojis.",
-        catAll: "✨ All Guides",
-        catSpending: "🛍️ Spending",
-        catSplitting: "🧾 Shared Bills",
-        catTravel: "🧳 Travel & Life",
-        toolsTitle: "🧰 Calculators & Utilities",
-        toolSubTitle: "🧮 Subscription & Installment Calc",
-        toolSubDesc: "Check yearly cost, cost per use, and monthly installments",
-        toolSplitTitle: "⚖️ Shared Bill Calculator",
-        toolSplitDesc: "Split fixed bills evenly and variable costs by percentage",
-        toolBudgetTitle: "🗺️ Trip & Daily Budget Calc",
-        toolBudgetDesc: "Estimate fixed bookings, daily spend, and buffer",
-        toolAgeTitle: "🎂 Gregorian / ROC Age Calc",
-        toolAgeDesc: "Convert AD/ROC years, exact age, and birthday countdown",
-        toolEmojiTitle: "😀 One-Click Emoji Picker",
-        toolEmojiDesc: "Browse and copy everyday emojis in one click",
-        adSlot: "📢 Ad Slot Placeholder",
-        disclaimerTitle: "📌 Disclaimer",
-        disclaimerBody: "Guides and calculators are for everyday planning reference. Final amounts, fees, and terms depend on providers and official notices.",
-        footerCopy: "© 2026 Daily Life & Decisions · 🔒 Client-side calculations only; no data stored",
-        footerAbout: "About",
-        footerPrivacy: "Privacy Policy",
-        footerContact: "Contact",
-        readMore: "Open Calculator →",
-        catLabels: { spending: "🛍️ Spending", splitting: "🧾 Shared Bills", travel: "🧳 Travel & Life" }
-      },
-      "ja": {
-        homeTitle: "💡 生活と意思決定ノート｜サブスク・割り勘・旅行予算・便利ツール",
-        brand: "💡 生活と意思決定ノート",
-        navHome: "📚 ガイド一覧",
-        navSub: "🧮 サブスク・分割",
-        navSplit: "⚖️ 費用分担",
-        navBudget: "🗺️ 旅行予算",
-        navAge: "🎂 年齢計算",
-        navEmoji: "😀 絵文字一覧",
-        navAbout: "🛡️ サイト情報",
-        homeH1: "✨ 日常の出費・割り勘・旅行予算を先に計算して納得の選択を",
-        homeSub: "サブスクの年間コスト、分割払い、光熱費の分担、旅行予算、西暦・民国年齢換算、絵文字コピーをまとめた生活ツール集です。",
-        catAll: "✨ すべて",
-        catSpending: "🛍️ 買い物判断",
-        catSplitting: "🧾 費用分担",
-        catTravel: "🧳 旅行・暮らし",
-        toolsTitle: "🧰 計算・便利ツール",
-        toolSubTitle: "🧮 サブスク・分割払い計算",
-        toolSubDesc: "年間合計・利用1回あたりコスト・分割支払額を計算",
-        toolSplitTitle: "⚖️ 費用分担・割り勘計算",
-        toolSplitDesc: "固定費の均等割と変動費の割合分担を素早く計算",
-        toolBudgetTitle: "🗺️ 旅行・日常予算計算",
-        toolBudgetDesc: "固定費・1日あたり費用・予備費をまとめて見積もり",
-        toolAgeTitle: "🎂 西暦・民国年齢計算",
-        toolAgeDesc: "西暦・民国年換算、満年齢、次の誕生日カウントダウン",
-        toolEmojiTitle: "😀 絵文字ワンクリックコピー",
-        toolEmojiDesc: "カテゴリ別に絵文字をワンクリックでコピー",
-        adSlot: "📢 広告枠プレースホルダー",
-        disclaimerTitle: "📌 ご利用にあたって",
-        disclaimerBody: "記事と計算ツールは目安の試算用です。実際の金額や手数料、契約条件は各サービスや公式案内をご確認ください。",
-        footerCopy: "© 2026 生活と意思決定ノート · 🔒 ブラウザ内で計算しデータは保存しません",
-        footerAbout: "サイト情報",
-        footerPrivacy: "プライバシーポリシー",
-        footerContact: "お問い合わせ",
-        readMore: "ツールを開く →",
-        catLabels: { spending: "🛍️ 買い物判断", splitting: "🧾 費用分担", travel: "🧳 旅行・暮らし" }
+    (function () {
+      const DICT = {
+        "zh-Hant": {
+          badge: "🌐 繁體中文",
+          homeTitle: "💡 生活帳務與決策筆記｜消費選擇、費用分攤與旅遊預算指南",
+          brand: "💡 生活帳務與決策筆記",
+          navHome: "📚 全部指南",
+          navSub: "🧮 訂閱分期試算",
+          navSplit: "⚖️ 費用分攤試算",
+          navBudget: "🗺️ 旅遊預算試算",
+          navAge: "🎂 年齡計算器",
+          navEmoji: "😀 Emoji 大全",
+          navAbout: "🛡️ 關於與隱私",
+          homeH1: "✨ 日常花費、合租分帳與旅遊預算，先算清楚再決定",
+          homeSub: "用簡單好懂的指南與純前端小工具，陪你拆解訂閱制年化成本、零利率分期細節、水電分攤方式與出國預算抓法，讓每一分錢都花得更自在。",
+          catAll: "✨ 全部文章",
+          catSpending: "🛍️ 消費決策",
+          catSplitting: "🧾 帳務分攤",
+          catTravel: "🧳 旅遊生活",
+          toolsTitle: "🧰 實用生活小工具",
+          toolSubTitle: "🧮 訂閱與分期成本試算",
+          toolSubDesc: "看懂月費年化總額與每次使用成本",
+          toolSplitTitle: "⚖️ 帳務與費用分攤試算",
+          toolSplitDesc: "快速計算合租、聚餐或家用分算金額",
+          toolBudgetTitle: "🗺️ 旅遊與日常預算試算",
+          toolBudgetDesc: "抓出硬成本、日額花費與彈性預備金",
+          toolAgeTitle: "🎂 西元／民國年齡計算器",
+          toolAgeDesc: "雙向換算曆法、算精準實歲與下次生日倒數",
+          toolEmojiTitle: "😀 Emoji 大全一鍵複製",
+          toolEmojiDesc: "分類瀏覽與一鍵複製常用 Emoji",
+          adSlot: "📢 側邊廣告版位預留區",
+          disclaimerTitle: "📌 網站聲明",
+          disclaimerBody: "本站文章與計算工具皆為生活決策與估算參考，實際金額、費率與合約條款仍以各平台、店家或官方公告為準。",
+          footerCopy: "© 2026 生活帳務與決策筆記 · 🔒 所有試算皆於瀏覽器本機運算不留存資料",
+          footerAbout: "關於本站",
+          footerPrivacy: "隱私權政策",
+          footerContact: "聯絡我們",
+          readMore: "查看試算與指南 →",
+          catLabels: { spending: "🛍️ 消費決策", splitting: "🧾 帳務分攤", travel: "🧳 旅遊生活" }
+        },
+        "en": {
+          badge: "🌐 English",
+          homeTitle: "💡 Daily Life & Decisions | Subscriptions, Split Bills, Travel & Tools",
+          brand: "💡 Daily Life & Decisions",
+          navHome: "📚 All Guides",
+          navSub: "🧮 Sub & Installment",
+          navSplit: "⚖️ Split Bill",
+          navBudget: "🗺️ Trip Budget",
+          navAge: "🎂 Age Calc",
+          navEmoji: "😀 Emoji Hub",
+          navAbout: "🛡️ About & Privacy",
+          homeH1: "✨ Calculate Everyday Spend, Shared Bills & Trip Budgets First",
+          homeSub: "Clear guides and browser calculators for annualized subscriptions, installments, shared utilities, travel budgets, age conversion, and emojis.",
+          catAll: "✨ All Guides",
+          catSpending: "🛍️ Spending",
+          catSplitting: "🧾 Shared Bills",
+          catTravel: "🧳 Travel & Life",
+          toolsTitle: "🧰 Calculators & Utilities",
+          toolSubTitle: "🧮 Subscription & Installment Calc",
+          toolSubDesc: "Check yearly cost, cost per use, and monthly installments",
+          toolSplitTitle: "⚖️ Shared Bill Calculator",
+          toolSplitDesc: "Split fixed bills evenly and variable costs by percentage",
+          toolBudgetTitle: "🗺️ Trip & Daily Budget Calc",
+          toolBudgetDesc: "Estimate fixed bookings, daily spend, and buffer",
+          toolAgeTitle: "🎂 Gregorian / ROC Age Calc",
+          toolAgeDesc: "Convert AD/ROC years, exact age, and birthday countdown",
+          toolEmojiTitle: "😀 One-Click Emoji Picker",
+          toolEmojiDesc: "Browse and copy everyday emojis in one click",
+          adSlot: "📢 Ad Slot Placeholder",
+          disclaimerTitle: "📌 Disclaimer",
+          disclaimerBody: "Guides and calculators are for everyday planning reference. Final amounts, fees, and terms depend on providers and official notices.",
+          footerCopy: "© 2026 Daily Life & Decisions · 🔒 Client-side calculations only; no data stored",
+          footerAbout: "About",
+          footerPrivacy: "Privacy Policy",
+          footerContact: "Contact",
+          readMore: "Open Calculator →",
+          catLabels: { spending: "🛍️ Spending", splitting: "🧾 Shared Bills", travel: "🧳 Travel & Life" }
+        },
+        "ja": {
+          badge: "🌐 日本語",
+          homeTitle: "💡 生活と意思決定ノート｜サブスク・割り勘・旅行予算・便利ツール",
+          brand: "💡 生活と意思決定ノート",
+          navHome: "📚 ガイド一覧",
+          navSub: "🧮 サブスク・分割",
+          navSplit: "⚖️ 費用分担",
+          navBudget: "🗺️ 旅行予算",
+          navAge: "🎂 年齢計算",
+          navEmoji: "😀 絵文字一覧",
+          navAbout: "🛡️ サイト情報",
+          homeH1: "✨ 日常の出費・割り勘・旅行予算を先に計算して納得の選択を",
+          homeSub: "サブスクの年間コスト、分割払い、光熱費の分担、旅行予算、西暦・民国年齢換算、絵文字コピーをまとめた生活ツール集です。",
+          catAll: "✨ すべて",
+          catSpending: "🛍️ 買い物判断",
+          catSplitting: "🧾 費用分担",
+          catTravel: "🧳 旅行・暮らし",
+          toolsTitle: "🧰 計算・便利ツール",
+          toolSubTitle: "🧮 サブスク・分割払い計算",
+          toolSubDesc: "年間合計・利用1回あたりコスト・分割支払額を計算",
+          toolSplitTitle: "⚖️ 費用分担・割り勘計算",
+          toolSplitDesc: "固定費の均等割と変動費の割合分担を素早く計算",
+          toolBudgetTitle: "🗺️ 旅行・日常予算計算",
+          toolBudgetDesc: "固定費・1日あたり費用・予備費をまとめて見積もり",
+          toolAgeTitle: "🎂 西暦・民国年齢計算",
+          toolAgeDesc: "西暦・民国年換算、満年齢、次の誕生日カウントダウン",
+          toolEmojiTitle: "😀 絵文字ワンクリックコピー",
+          toolEmojiDesc: "カテゴリ別に絵文字をワンクリックでコピー",
+          adSlot: "📢 広告枠プレースホルダー",
+          disclaimerTitle: "📌 ご利用にあたって",
+          disclaimerBody: "記事と計算ツールは目安の試算用です。実際の金額や手数料、契約条件は各サービスや公式案内をご確認ください。",
+          footerCopy: "© 2026 生活と意思決定ノート · 🔒 ブラウザ内で計算しデータは保存しません",
+          footerAbout: "サイト情報",
+          footerPrivacy: "プライバシーポリシー",
+          footerContact: "お問い合わせ",
+          readMore: "ツールを開く →",
+          catLabels: { spending: "🛍️ 買い物判断", splitting: "🧾 費用分担", travel: "🧳 旅行・暮らし" }
+        }
+      };
+
+      const ARTICLES = [
+        {
+          cat: "spending",
+          href: "/sub-calc.html",
+          title: {
+            "zh-Hant": "訂閱制與零利率分期怎麼算才不會不知不覺爆預算？",
+            "en": "How to Evaluate Subscriptions & Installments Before Budget Creep",
+            "ja": "サブスクと分割払いで予算オーバーを防ぐ考え方"
+          },
+          excerpt: {
+            "zh-Hant": "把月費放大成 12 個月年化支出、算每次使用成本，並留意分期手續費與現金流壓力。",
+            "en": "Turn monthly fees into 12-month totals, check cost per use, and watch cash-flow commitments.",
+            "ja": "月額を12ヶ月換算し、利用1回あたりの単価と毎月の支払負担を可視化しましょう。"
+          }
+        },
+        {
+          cat: "splitting",
+          href: "/split-calc.html",
+          title: {
+            "zh-Hant": "合租水電與家庭帳單分攤：均分還是依比例分算比較公平？",
+            "en": "Splitting Shared Bills: Equal Split vs. Percentage Share",
+            "ja": "ルームシェアや家計の費用分担：均等割と割合分担の使い分け"
+          },
+          excerpt: {
+            "zh-Hant": "把固定共同帳單（網路、水費）與高變動項目（冷氣電費）拆開計算，減少日常磨擦。",
+            "en": "Separate fixed shared bills from high-variance costs like electricity to keep things clear.",
+            "ja": "固定の共通費と変動しやすい電気代などを分けて計算すると納得感が高まります。"
+          }
+        },
+        {
+          cat: "travel",
+          href: "/budget-calc.html",
+          title: {
+            "zh-Hant": "旅遊預算抓法：先鎖定硬成本與日額，再留 10%～15% 彈性預備金",
+            "en": "Trip Budgeting: Lock Fixed Costs & Daily Spend Plus a 10–15% Buffer",
+            "ja": "旅行予算の立て方：固定費と1日目安＋10〜15%の予備費"
+          },
+          excerpt: {
+            "zh-Hant": "機票住宿與每日餐飲交通分開估算，預留臨時交通或伴手禮彈性，出遊更安心。",
+            "en": "Estimate bookings and daily food/transit separately, leaving room for extras and transit changes.",
+            "ja": "予約費と日々の食費・交通費を分け、予備費を確保して安心して楽しみましょう。"
+          }
+        },
+        {
+          cat: "travel",
+          href: "/age-calc.html",
+          title: {
+            "zh-Hant": "西元與民國年份怎麼快速換算？實歲、生肖與生日倒數一次看",
+            "en": "Quick AD & ROC Year Conversion, Exact Age, Zodiac & Birthday Countdown",
+            "ja": "西暦・民国年の早見換算、満年齢・干支・誕生日カウントダウン"
+          },
+          excerpt: {
+            "zh-Hant": "西元年減 1911 即為民國年；支援雙向輸入與基準日反推，填表或規劃里程碑都好用。",
+            "en": "ROC year equals AD year minus 1911; supports two-way input and custom reference dates.",
+            "ja": "西暦−1911＝民国年。双方向入力と基準日指定に対応し、手続きや節目確認に便利です。"
+          }
+        }
+      ];
+
+      let currentLang = "zh-Hant";
+      let currentCat = "all";
+
+      function readStoredLang() {
+        try {
+          const v = localStorage.getItem("site_lang");
+          return DICT[v] ? v : "zh-Hant";
+        } catch (e) {
+          return "zh-Hant";
+        }
       }
-    };
 
-    const ARTICLES = [
-      {
-        cat: "spending",
-        href: "/sub-calc.html",
-        title: {
-          "zh-Hant": "訂閱制與零利率分期怎麼算才不會不知不覺爆預算？",
-          "en": "How to Evaluate Subscriptions & Installments Before Budget Creep",
-          "ja": "サブスクと分割払いで予算オーバーを防ぐ考え方"
-        },
-        excerpt: {
-          "zh-Hant": "把月費放大成 12 個月年化支出、算每次使用成本，並留意分期手續費與現金流壓力。",
-          "en": "Turn monthly fees into 12-month totals, check cost per use, and watch cash-flow commitments.",
-          "ja": "月額を12ヶ月換算し、利用1回あたりの単価と毎月の支払負担を可視化しましょう。"
-        }
-      },
-      {
-        cat: "splitting",
-        href: "/split-calc.html",
-        title: {
-          "zh-Hant": "合租水電與家庭帳單分攤：均分還是依比例分算比較公平？",
-          "en": "Splitting Shared Bills: Equal Split vs. Percentage Share",
-          "ja": "ルームシェアや家計の費用分担：均等割と割合分担の使い分け"
-        },
-        excerpt: {
-          "zh-Hant": "把固定共同帳單（網路、水費）與高變動項目（冷氣電費）拆開計算，減少日常磨擦。",
-          "en": "Separate fixed shared bills from high-variance costs like electricity to keep things clear.",
-          "ja": "固定の共通費と変動しやすい電気代などを分けて計算すると納得感が高まります。"
-        }
-      },
-      {
-        cat: "travel",
-        href: "/budget-calc.html",
-        title: {
-          "zh-Hant": "旅遊預算抓法：先鎖定硬成本與日額，再留 10%～15% 彈性預備金",
-          "en": "Trip Budgeting: Lock Fixed Costs & Daily Spend Plus a 10–15% Buffer",
-          "ja": "旅行予算の立て方：固定費と1日目安＋10〜15%の予備費"
-        },
-        excerpt: {
-          "zh-Hant": "機票住宿與每日餐飲交通分開估算，預留臨時交通或伴手禮彈性，出遊更安心。",
-          "en": "Estimate bookings and daily food/transit separately, leaving room for extras and transit changes.",
-          "ja": "予約費と日々の食費・交通費を分け、予備費を確保して安心して楽しみましょう。"
-        }
-      },
-      {
-        cat: "travel",
-        href: "/age-calc.html",
-        title: {
-          "zh-Hant": "西元與民國年份怎麼快速換算？實歲、生肖與生日倒數一次看",
-          "en": "Quick AD & ROC Year Conversion, Exact Age, Zodiac & Birthday Countdown",
-          "ja": "西暦・民国年の早見換算、満年齢・干支・誕生日カウントダウン"
-        },
-        excerpt: {
-          "zh-Hant": "西元年減 1911 即為民國年；支援雙向輸入與基準日反推，填表或規劃里程碑都好用。",
-          "en": "ROC year equals AD year minus 1911; supports two-way input and custom reference dates.",
-          "ja": "西暦−1911＝民国年。双方向入力と基準日指定に対応し、手続きや節目確認に便利です。"
-        }
+      function saveLang(lang) {
+        try {
+          localStorage.setItem("site_lang", lang);
+        } catch (e) {}
       }
-    ];
 
-    let currentLang = localStorage.getItem("site_lang");
-    if (!DICT[currentLang]) currentLang = "zh-Hant";
-    let currentCat = "all";
+      function renderPosts() {
+        const dict = DICT[currentLang] || DICT["zh-Hant"];
+        const postList = document.getElementById("postList");
+        if (!postList) return;
+        const list = ARTICLES.filter(a => currentCat === "all" || a.cat === currentCat);
+        postList.innerHTML = list.map(a => `
+          <article class="post-card">
+            <span class="post-cat">${dict.catLabels[a.cat] || a.cat}</span>
+            <h2><a href="${a.href}">${a.title[currentLang] || a.title["zh-Hant"]}</a></h2>
+            <p>${a.excerpt[currentLang] || a.excerpt["zh-Hant"]}</p>
+            <a class="read-more" href="${a.href}">${dict.readMore}</a>
+          </article>
+        `).join("");
+      }
 
-    function applyLang() {
-      document.documentElement.lang = currentLang;
-      const sel = document.getElementById("siteLangSelect");
-      if (sel) sel.value = currentLang;
-      const dict = DICT[currentLang];
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) {
-          if (el.tagName === "TITLE") document.title = dict[key];
-          else el.textContent = dict[key];
+      function applyLang() {
+        const dict = DICT[currentLang] || DICT["zh-Hant"];
+        document.documentElement.lang = currentLang;
+        const sel = document.getElementById("siteLangSelect");
+        if (sel) sel.value = currentLang;
+        const badge = document.getElementById("langBadge");
+        if (badge) badge.textContent = dict.badge;
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            if (el.tagName === "TITLE") {
+              document.title = dict[key];
+            } else {
+              el.textContent = dict[key];
+            }
+          }
+        });
+        renderPosts();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        currentLang = readStoredLang();
+        const sel = document.getElementById("siteLangSelect");
+        if (sel) {
+          sel.value = currentLang;
+          sel.addEventListener("change", function () {
+            currentLang = DICT[this.value] ? this.value : "zh-Hant";
+            saveLang(currentLang);
+            applyLang();
+          });
         }
+        document.querySelectorAll(".filter-btn[data-cat]").forEach(btn => {
+          btn.addEventListener("click", function () {
+            currentCat = this.getAttribute("data-cat") || "all";
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            renderPosts();
+          });
+        });
+        applyLang();
       });
-      renderPosts();
-    }
-
-    function switchLang(lang) {
-      currentLang = DICT[lang] ? lang : "zh-Hant";
-      localStorage.setItem("site_lang", currentLang);
-      applyLang();
-    }
-
-    function setCategory(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderPosts();
-    }
-
-    function renderPosts() {
-      const dict = DICT[currentLang];
-      const list = ARTICLES.filter(a => currentCat === "all" || a.cat === currentCat);
-      document.getElementById("postList").innerHTML = list.map(a => `
-        <article class="post-card">
-          <span class="post-cat">${dict.catLabels[a.cat] || a.cat}</span>
-          <h2><a href="${a.href}">${a.title[currentLang] || a.title["zh-Hant"]}</a></h2>
-          <p>${a.excerpt[currentLang] || a.excerpt["zh-Hant"]}</p>
-          <a class="read-more" href="${a.href}">${dict.readMore}</a>
-        </article>
-      `).join("");
-    }
-
-    applyLang();
+    })();
   </script>
 </body>
 </html>
