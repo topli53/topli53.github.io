@@ -37,6 +37,11 @@
         <a href="/budget-calc.html">🗺️ 旅遊預算</a>
         <a href="/about.html">🛡️ 關於本站</a>
       </nav>
+      <select id="siteLangSelect" aria-label="Language" onchange="onSiteLangChange(this.value)" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer;">
+  <option value="zh-Hant">繁體中文</option>
+  <option value="en">English</option>
+  <option value="ja">日本語</option>
+</select>
     </div>
   </header>
 
@@ -79,5 +84,19 @@
       ${next ? `<a href="/post.html?id=${encodeURIComponent(next.id)}" style="text-align:right;">下一篇：${next.title} →</a>` : `<div></div>`}
     `;
   </script>
+  <script src="/i18n.js"></script>
+<script>
+  let currentLang = getSiteLang();
+  function onSiteLangChange(lang) {
+    currentLang = setSiteLang(lang);
+    applySiteI18n(currentLang);
+    if (typeof calcSub === "function") { calcSub(); calcInst(); }
+    if (typeof calcSplit === "function") { calcSplit(); }
+    if (typeof calcBudget === "function") { calcBudget(); }
+    if (typeof renderEmojis === "function") { renderEmojis(); }
+    if (typeof renderPost === "function") { renderPost(); }
+  }
+  applySiteI18n(currentLang);
+</script>
 </body>
 </html>
