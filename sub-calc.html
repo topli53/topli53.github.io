@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧮 訂閱與分期成本試算｜年化花費、每次使用成本與分期攤還</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.75; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .nav-wrap { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-size: 18px; font-weight: 800; color: #0f172a; text-decoration: none; }
+    .nav-links a { color: #334155; text-decoration: none; font-weight: 600; font-size: 14px; margin-left: 12px; }
+    main { max-width: 960px; margin: 28px auto 48px; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; }
+    h1 { grid-column: 1 / -1; margin: 0 0 4px; font-size: 25px; color: #0f172a; }
+    .sub { grid-column: 1 / -1; margin: 0 0 8px; color: #64748b; }
+    h2 { margin: 0 0 14px; font-size: 19px; color: #0f172a; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-top: 12px; color: #334155; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .out { margin-top: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 14px; }
+    .row:last-child { border-bottom: 0; font-weight: 800; color: #059669; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">💡 生活帳務與決策筆記</a>
+      <nav class="nav-links">
+        <a href="/">📚 首頁</a>
+        <a href="/split-calc.html">⚖️ 費用分攤</a>
+        <a href="/budget-calc.html">🗺️ 旅遊預算</a>
+        <a href="/age-calc.html">🎂 年齡計算</a>
+        <a href="/emoji-picker.html">😀 Emoji</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>🧮 訂閱與分期成本試算</h1>
+    <p class="sub">快速看懂訂閱制的年化支出、每次使用成本，以及分期付款的每期攤還金額。</p>
+
+    <section class="card">
+      <h2>💳 訂閱制年化與使用成本</h2>
+      <label for="subMonthly">每月訂閱費用（元）</label>
+      <input id="subMonthly" type="number" value="390" min="0" step="10" />
+
+      <label for="subUsesPerMonth">每月大約使用次數</label>
+      <input id="subUsesPerMonth" type="number" value="12" min="1" step="1" />
+
+      <button type="button" onclick="calcSub()">計算訂閱成本</button>
+      <div class="out" id="subOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>🏷️ 分期攤還試算</h2>
+      <label for="instTotal">商品總金額（元）</label>
+      <input id="instTotal" type="number" value="24000" min="0" step="100" />
+
+      <label for="instMonths">分期期數（月）</label>
+      <input id="instMonths" type="number" value="12" min="1" max="60" step="1" />
+
+      <label for="instFee">總手續費／利息金額（元，零利率填 0）</label>
+      <input id="instFee" type="number" value="0" min="0" step="50" />
+
+      <button type="button" onclick="calcInst()">計算分期攤還</button>
+      <div class="out" id="instOut"></div>
+    </section>
+  </main>
+
+  <script>
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    function calcSub() {
+      const m = Number(document.getElementById("subMonthly").value) || 0;
+      const uses = Math.max(1, Number(document.getElementById("subUsesPerMonth").value) || 1);
+      const yearTotal = m * 12;
+      const perUse = m / uses;
+      document.getElementById("subOut").innerHTML = `
+        <div class="row"><span>一年累計支出（12 個月）</span><span>${fmt(yearTotal)}</span></div>
+        <div class="row"><span>每次使用平均成本</span><span>${fmt(perUse)} / 次</span></div>
+      `;
+    }
+    function calcInst() {
+      const total = Number(document.getElementById("instTotal").value) || 0;
+      const months = Math.max(1, Number(document.getElementById("instMonths").value) || 1);
+      const fee = Number(document.getElementById("instFee").value) || 0;
+      const grandTotal = total + fee;
+      const perMonth = grandTotal / months;
+      document.getElementById("instOut").innerHTML = `
+        <div class="row"><span>含手續費總支付金額</span><span>${fmt(grandTotal)}</span></div>
+        <div class="row"><span>每期約需支付</span><span>${fmt(perMonth)} / 期</span></div>
+      `;
+    }
+    calcSub();
+    calcInst();
+  </script>
+</body>
+</html>
