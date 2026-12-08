@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎂 西元／民國年齡計算器｜精準實歲、生肖與下次生日倒數</title>
-  <meta name="description" content="免費線上西元與民國年齡計算器，支援西元與民國年雙向換算、精準實歲（年/月/日）、下次生日倒數天數、生肖查詢與重要年齡年份對照。" />
+  <title data-i18n="pageTitle">🎂 西元／民國年齡計算器｜精準實歲、生肖與下次生日倒數</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
   <style>
     :root {
@@ -20,11 +19,13 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
     header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-    .nav-wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { font-size: 19px; font-weight: 800; color: #0f172a; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
+    .nav-wrap { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-size: 18px; font-weight: 800; color: #0f172a; text-decoration: none; }
+    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
     .nav-links a { color: #334155; text-decoration: none; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
     .nav-links a:hover, .nav-links a.active { background: var(--primary-bg); color: var(--primary); }
+    .lang-select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; background: #fff; color: #0f172a; cursor: pointer; }
 
     main { max-width: 920px; margin: 28px auto 48px; padding: 0 20px; }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; margin-bottom: 20px; }
@@ -68,319 +69,360 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="/">💡 生活帳務與決策筆記</a>
-      <nav class="nav-links" aria-label="主導覽列">
-        <a href="/">📚 全部指南</a>
-        <a href="/age-calc.html" class="active">🎂 年齡計算器</a>
-        <a href="/emoji-picker.html">😀 Emoji 大全</a>
-        <a href="/sub-calc.html">🧮 訂閱分期</a>
-        <a href="/about.html">🛡️ 關於本站</a>
-      </nav>
+      <a class="brand" href="/" data-i18n="brand">💡 生活帳務與決策筆記</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主導覽列">
+          <a href="/" data-i18n="navHome">📚 全部指南</a>
+          <a href="/age-calc.html" class="active" data-i18n="navAge">🎂 年齡計算器</a>
+          <a href="/emoji-picker.html" data-i18n="navEmoji">😀 Emoji 大全</a>
+          <a href="/sub-calc.html" data-i18n="navSub">🧮 訂閱分期</a>
+          <a href="/about.html" data-i18n="navAbout">🛡️ 關於本站</a>
+        </nav>
+        <select id="langSelect" class="lang-select" aria-label="語言切換" onchange="changeLang(this.value)">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="panel">
-      <h1>🎂 西元／民國年齡計算器</h1>
-      <p class="sub">支援「西元」與「民國」年份切換，快速算出精準實歲（年／月／日）、對應西元與民國出生年、生肖與下次生日倒數天數。</p>
+      <h1 data-i18n="h1">🎂 西元／民國年齡計算器</h1>
+      <p class="sub" data-i18n="sub">支援「西元」與「民國」年份切換，快速算出精準實歲（年／月／日）、對應西元與民國出生年、生肖與下次生日倒數天數。</p>
 
       <div class="mode-bar" role="group" aria-label="曆法模式切換">
-        <button type="button" class="mode-btn active" id="btnGregorian" onclick="setCalendarMode('AD')">🌐 西元曆輸入</button>
-        <button type="button" class="mode-btn" id="btnRoc" onclick="setCalendarMode('ROC')">🇹🇼 民國曆輸入</button>
+        <button type="button" class="mode-btn active" id="btnGregorian" onclick="setCalendarMode('AD')" data-i18n="btnAD">🌐 西元曆輸入</button>
+        <button type="button" class="mode-btn" id="btnRoc" onclick="setCalendarMode('ROC')" data-i18n="btnROC">🇹🇼 民國曆輸入</button>
       </div>
 
       <div class="form-grid">
         <div>
           <label id="yearLabel" for="birthYear">出生西元年（如 1995）</label>
           <input id="birthYear" type="number" value="1995" onchange="calculateAge()" />
-          <div class="hint" id="yearHint">對應民國 84 年</div>
+          <div class="hint" id="yearHint"></div>
         </div>
         <div>
-          <label for="birthMonth">出生月份</label>
-          <select id="birthMonth" onchange="syncDaysAndCalc()"></select>
+          <label for="birthMonth" data-i18n="monthLabel">出生月份</label>
+          <select id="birthMonth" onchange="calculateAge()"></select>
         </div>
         <div>
-          <label for="birthDay">出生日期</label>
+          <label for="birthDay" data-i18n="dayLabel">出生日期</label>
           <select id="birthDay" onchange="calculateAge()"></select>
         </div>
       </div>
 
       <div class="form-grid" style="margin-top:14px;grid-template-columns:1fr;">
         <div>
-          <label for="targetDate">📅 計算基準日（預設為今天，也可指定特定日期反推當時幾歲）</label>
+          <label for="targetDate" data-i18n="targetDateLabel">📅 計算基準日（預設為今天，也可指定特定日期反推當時幾歲）</label>
           <input id="targetDate" type="date" onchange="calculateAge()" />
         </div>
       </div>
 
       <div class="action-row">
-        <button type="button" class="btn-calc" onclick="calculateAge()">立即計算年齡</button>
-        <button type="button" class="preset-btn" onclick="applySample(1990, 5, 15)">範例：1990/05/15（民國79年）</button>
-        <button type="button" class="preset-btn" onclick="applySample(2000, 1, 1)">範例：2000/01/01（民國89年）</button>
-        <button type="button" class="preset-btn" onclick="applySample(2015, 10, 20)">範例：2015/10/20（民國104年）</button>
+        <button type="button" class="btn-calc" onclick="calculateAge()" data-i18n="btnCalc">立即計算年齡</button>
+        <button type="button" class="preset-btn" onclick="applySample(1990, 5, 15)" data-i18n="preset1">範例：1990/05/15（民國79年）</button>
+        <button type="button" class="preset-btn" onclick="applySample(2000, 1, 1)" data-i18n="preset2">範例：2000/01/01（民國89年）</button>
+        <button type="button" class="preset-btn" onclick="applySample(2015, 10, 20)" data-i18n="preset3">範例：2015/10/20（民國104年）</button>
       </div>
     </section>
 
     <section class="panel" id="resultPanel">
-      <h2 style="margin:0 0 6px;font-size:20px;color:#0f172a;">📊 計算結果</h2>
+      <h2 style="margin:0 0 6px;font-size:20px;color:#0f172a;" data-i18n="resultTitle">📊 計算結果</h2>
       <div id="dateConversionLine" style="font-size:14px;color:#475569;margin-bottom:8px;"></div>
 
       <div class="result-grid">
         <div class="stat-card">
-          <div class="stat-label">精準實歲（以基準日計算）</div>
-          <div class="stat-val highlight" id="exactAge">-- 歲</div>
+          <div class="stat-label" data-i18n="cardExactLabel">精準實歲（以基準日計算）</div>
+          <div class="stat-val highlight" id="exactAge">--</div>
           <div class="stat-note" id="detailAge">--</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">距離下次生日還有</div>
-          <div class="stat-val" id="nextBirthday">-- 天</div>
+          <div class="stat-label" data-i18n="cardNextLabel">距離下次生日還有</div>
+          <div class="stat-val" id="nextBirthday">--</div>
           <div class="stat-note" id="nextBirthdayDate">--</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">生肖與出生星期</div>
+          <div class="stat-label" data-i18n="cardZodiacLabel">生肖與出生星期</div>
           <div class="stat-val" id="zodiacWeek">--</div>
           <div class="stat-note" id="zodiacNote">--</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">已度過總天數（約算）</div>
-          <div class="stat-val" id="totalDays">-- 天</div>
+          <div class="stat-label" data-i18n="cardDaysLabel">已度過總天數（約算）</div>
+          <div class="stat-val" id="totalDays">--</div>
           <div class="stat-note" id="totalMonths">--</div>
         </div>
       </div>
 
-      <h3 style="margin:24px 0 6px;font-size:17px;color:#0f172a;">🗓️ 重要里程碑年份對照（西元／民國）</h3>
+      <h3 style="margin:24px 0 6px;font-size:17px;color:#0f172a;" data-i18n="milestoneTitle">🗓️ 重要里程碑年份對照（西元／民國）</h3>
       <table>
         <thead>
           <tr>
-            <th>人生階段／里程碑</th>
-            <th>對應西元年</th>
-            <th>對應民國年</th>
-            <th>備註說明</th>
+            <th data-i18n="thStage">人生階段／里程碑</th>
+            <th data-i18n="thAD">對應西元年</th>
+            <th data-i18n="thROC">對應民國年</th>
+            <th data-i18n="thNote">備註說明</th>
           </tr>
         </thead>
         <tbody id="milestoneBody"></tbody>
       </table>
     </section>
 
-    <div class="ad-slot">📢 廣告版位預留區</div>
+    <div class="ad-slot" data-i18n="adSlot">📢 廣告版位預留區</div>
 
     <section class="panel tips">
-      <h2>💡 西元與民國換算小提醒</h2>
+      <h2 data-i18n="tipsTitle">💡 西元與民國換算小提醒</h2>
       <ul>
-        <li><strong>換算公式：</strong>台灣民國紀年以 1912 年為民國 1 年，因此<strong>西元年 − 1911 = 民國年</strong>（例如 2026 − 1911 = 民國 115 年）；反過來<strong>民國年 + 1911 = 西元年</strong>。</li>
-        <li><strong>實歲與虛歲差異：</strong>「實歲」依實際出生年月日計算，每過一個生日加 1 歲；傳統「虛歲」則常以出生算 1 歲、每逢農曆新年加 1 歲，兩者可能相差 1～2 歲。</li>
-        <li><strong>生肖分界提醒：</strong>本工具依出生西元年快速對應生肖；若出生在每年 1 月底至 2 月中旬之間，實際農曆生肖仍可能因當年除夕／立春日期而落在前一年。</li>
+        <li data-i18n="tip1"></li>
+        <li data-i18n="tip2"></li>
+        <li data-i18n="tip3"></li>
       </ul>
     </section>
   </main>
 
+  <script src="/i18n.js"></script>
   <script>
-  const ZODIACS = ["猴", "雞", "狗", "豬", "鼠", "牛", "虎", "兔", "龍", "蛇", "馬", "羊"];
-  const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    const ZODIACS_I18N = {
+      "zh-Hant": ["猴", "雞", "狗", "豬", "鼠", "牛", "虎", "兔", "龍", "蛇", "馬", "羊"],
+      "en": ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"],
+      "ja": ["申", "酉", "戌", "亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未"]
+    };
+    const WEEKDAYS_I18N = {
+      "zh-Hant": ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+      "en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "ja": ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"]
+    };
 
-  let calendarMode = "AD";
-  let currentAdYear = 1995;
+    let currentLang = getSavedLang();
+    let calendarMode = "AD";
+    let currentAdYear = 1995;
 
-  function isLeapYear(y) {
-    return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
-  }
+    function isLeapYear(y) {
+      return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+    }
 
-  function daysInMonth(y, m) {
-    if (m === 2) return isLeapYear(y) ? 29 : 28;
-    if ([4, 6, 9, 11].includes(m)) return 30;
-    return 31;
-  }
+    function daysInMonth(y, m) {
+      if (m === 2) return isLeapYear(y) ? 29 : 28;
+      if ([4, 6, 9, 11].includes(m)) return 30;
+      return 31;
+    }
 
-  function formatRocYear(adYear) {
-    if (adYear >= 1912) return `民國 ${adYear - 1911} 年`;
-    if (adYear === 1911) return `民國前 1 年`;
-    return `民前 ${1912 - adYear} 年`;
-  }
+    function formatRocYear(adYear) {
+      if (adYear >= 1912) return `${t(currentLang, "rocPrefix")}${adYear - 1911}${t(currentLang, "yearSuffix")}`;
+      if (adYear === 1911) return t(currentLang, "rocPre1");
+      return `${t(currentLang, "rocBeforePrefix")}${1912 - adYear}${t(currentLang, "yearSuffix")}`;
+    }
 
-  // 轉成 UTC 毫秒算天數差，避免本地時區與夏令時間造成天數少 1 天
-  function toUtcDays(y, m, d) {
-    return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
-  }
+    function toUtcDays(y, m, d) {
+      return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    }
 
-  function initSelects() {
-    const mSel = document.getElementById("birthMonth");
-    const dSel = document.getElementById("birthDay");
-    mSel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1} 月</option>`).join("");
-    dSel.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1} 日</option>`).join("");
-    mSel.value = "5";
-    dSel.value = "15";
+    function applyStaticI18n() {
+      document.documentElement.lang = currentLang;
+      document.getElementById("langSelect").value = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        const val = t(currentLang, key);
+        if (el.tagName === "TITLE") {
+          document.title = val;
+        } else if (val.includes("<")) {
+          el.innerHTML = val;
+        } else {
+          el.textContent = val;
+        }
+      });
+      document.getElementById("yearLabel").textContent =
+        calendarMode === "AD" ? t(currentLang, "yearLabelAD") : t(currentLang, "yearLabelROC");
+    }
 
-    const tInput = document.getElementById("targetDate");
-    if (!tInput.value) {
+    function changeLang(lang) {
+      currentLang = I18N_STRINGS[lang] ? lang : "zh-Hant";
+      localStorage.setItem("site_lang", currentLang);
+      applyStaticI18n();
+      syncYearInputToMode();
+      calculateAge();
+    }
+
+    function initSelects() {
+      const mSel = document.getElementById("birthMonth");
+      const dSel = document.getElementById("birthDay");
+      mSel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+      dSel.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+      mSel.value = "5";
+      dSel.value = "15";
+
+      const tInput = document.getElementById("targetDate");
+      if (!tInput.value) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        tInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    function syncYearInputToMode() {
+      const yearInput = document.getElementById("birthYear");
+      yearInput.value = calendarMode === "ROC" ? (currentAdYear - 1911) : currentAdYear;
+      document.getElementById("yearHint").textContent =
+        calendarMode === "ROC"
+          ? t(currentLang, "hintToAD").replace("{ad}", currentAdYear)
+          : t(currentLang, "hintToROC").replace("{roc}", currentAdYear - 1911);
+    }
+
+    function setCalendarMode(mode) {
+      const yearInput = document.getElementById("birthYear");
+      const raw = parseInt(yearInput.value, 10);
+      if (!Number.isNaN(raw)) {
+        currentAdYear = calendarMode === "ROC" ? raw + 1911 : raw;
+      }
+      calendarMode = mode;
+      document.getElementById("btnGregorian").classList.toggle("active", mode === "AD");
+      document.getElementById("btnRoc").classList.toggle("active", mode === "ROC");
+      applyStaticI18n();
+      syncYearInputToMode();
+      calculateAge();
+    }
+
+    function applySample(adYear, month, day) {
+      currentAdYear = adYear;
+      syncYearInputToMode();
+      document.getElementById("birthMonth").value = String(month);
+      document.getElementById("birthDay").value = String(day);
+      calculateAge();
+    }
+
+    function getReferenceYMD() {
+      const raw = document.getElementById("targetDate").value || "";
+      const parts = raw.split("-");
+      if (parts.length === 3) {
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        const d = parseInt(parts[2], 10);
+        if (!Number.isNaN(y) && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          return { y, m, d: Math.min(d, daysInMonth(y, m)) };
+        }
+      }
       const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      tInput.value = `${yyyy}-${mm}-${dd}`;
+      return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
     }
-  }
 
-  function syncYearInputToMode() {
-    const yearInput = document.getElementById("birthYear");
-    yearInput.value = calendarMode === "ROC" ? (currentAdYear - 1911) : currentAdYear;
-    document.getElementById("yearHint").textContent =
-      calendarMode === "ROC"
-        ? `對應西元 ${currentAdYear} 年`
-        : `對應${formatRocYear(currentAdYear)}`;
-  }
+    function calculateAge() {
+      const yearInput = document.getElementById("birthYear");
+      const rawVal = yearInput.value.trim();
+      if (rawVal !== "") {
+        const parsed = parseInt(rawVal, 10);
+        if (!Number.isNaN(parsed)) {
+          currentAdYear = calendarMode === "ROC" ? parsed + 1911 : parsed;
+        }
+      }
 
-  function setCalendarMode(mode) {
-    const yearInput = document.getElementById("birthYear");
-    const raw = parseInt(yearInput.value, 10);
-    if (!Number.isNaN(raw)) {
-      currentAdYear = calendarMode === "ROC" ? raw + 1911 : raw;
+      const bYear = currentAdYear;
+      const bMonth = parseInt(document.getElementById("birthMonth").value, 10) || 1;
+      const rawDay = parseInt(document.getElementById("birthDay").value, 10) || 1;
+      const bDay = Math.min(rawDay, daysInMonth(bYear, bMonth));
+
+      document.getElementById("yearHint").textContent =
+        calendarMode === "ROC"
+          ? t(currentLang, "hintToAD").replace("{ad}", bYear)
+          : t(currentLang, "hintToROC").replace("{roc}", bYear - 1911);
+
+      document.getElementById("dateConversionLine").innerHTML =
+        `${t(currentLang, "birthComparePrefix")}<strong>${bYear}/${bMonth}/${bDay}</strong> ｜ <strong>${formatRocYear(bYear)} ${bMonth}/${bDay}</strong>`;
+
+      const ref = getReferenceYMD();
+      const birthUtc = toUtcDays(bYear, bMonth, bDay);
+      const refUtc = toUtcDays(ref.y, ref.m, ref.d);
+
+      renderMilestones(bYear);
+
+      if (birthUtc > refUtc) {
+        document.getElementById("exactAge").textContent = t(currentLang, "notBorn");
+        document.getElementById("detailAge").textContent = t(currentLang, "notBornNote");
+        document.getElementById("nextBirthday").textContent = "--";
+        document.getElementById("nextBirthdayDate").textContent = "--";
+        document.getElementById("zodiacWeek").textContent = "--";
+        document.getElementById("zodiacNote").textContent = "--";
+        document.getElementById("totalDays").textContent = "--";
+        document.getElementById("totalMonths").textContent = "--";
+        return;
+      }
+
+      let years = ref.y - bYear;
+      let months = ref.m - bMonth;
+      let days = ref.d - bDay;
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = ref.m === 1 ? 12 : ref.m - 1;
+        const prevYear = ref.m === 1 ? ref.y - 1 : ref.y;
+        days += daysInMonth(prevYear, prevMonth);
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const totalDaysCount = refUtc - birthUtc;
+      const totalMonthsCount = years * 12 + months;
+
+      let nextYear = ref.y;
+      let nextDay = Math.min(bDay, daysInMonth(nextYear, bMonth));
+      let nextUtc = toUtcDays(nextYear, bMonth, nextDay);
+      if (nextUtc < refUtc) {
+        nextYear += 1;
+        nextDay = Math.min(bDay, daysInMonth(nextYear, bMonth));
+        nextUtc = toUtcDays(nextYear, bMonth, nextDay);
+      }
+      const daysToBday = nextUtc - refUtc;
+
+      const weekdayIdx = (((birthUtc - toUtcDays(1970, 1, 1) + 4) % 7) + 7) % 7;
+      const weekdays = WEEKDAYS_I18N[currentLang] || WEEKDAYS_I18N["zh-Hant"];
+      const zodiacs = ZODIACS_I18N[currentLang] || ZODIACS_I18N["zh-Hant"];
+      const weekday = weekdays[weekdayIdx];
+      const zodiac = zodiacs[(((bYear % 12) + 12) % 12)];
+
+      document.getElementById("exactAge").textContent = `${years}${t(currentLang, "ageSuffix")}`;
+      document.getElementById("detailAge").textContent =
+        `${t(currentLang, "exactDetailPrefix")}${years}${t(currentLang, "yearUnit")}${months}${t(currentLang, "monthUnit")}${days}${t(currentLang, "dayUnit")}`;
+      document.getElementById("nextBirthday").textContent =
+        daysToBday === 0 ? t(currentLang, "todayBday") : `${daysToBday}${t(currentLang, "daySuffix")}`;
+      document.getElementById("nextBirthdayDate").textContent =
+        `${t(currentLang, "nextBdayPrefix")}${nextYear}/${bMonth}/${nextDay} (${formatRocYear(nextYear)})`;
+      document.getElementById("zodiacWeek").textContent = `${zodiac}${t(currentLang, "zodiacSuffix")} · ${weekday}`;
+      document.getElementById("zodiacNote").textContent = t(currentLang, "zodiacNote");
+      document.getElementById("totalDays").textContent = `${totalDaysCount.toLocaleString("en-US")}${t(currentLang, "daySuffix")}`;
+      document.getElementById("totalMonths").textContent =
+        `${t(currentLang, "approxMonthsPrefix")}${totalMonthsCount.toLocaleString("en-US")}${t(currentLang, "approxMonthsSuffix")}`;
     }
-    calendarMode = mode;
-    document.getElementById("btnGregorian").classList.toggle("active", mode === "AD");
-    document.getElementById("btnRoc").classList.toggle("active", mode === "ROC");
-    document.getElementById("yearLabel").textContent =
-      mode === "AD" ? "出生西元年（如 1995）" : "出生民國年（如 84）";
+
+    function renderMilestones(adYear) {
+      const items = [
+        { labelKey: "m18", noteKey: "m18Note", age: 18 },
+        { labelKey: "m20", noteKey: "m20Note", age: 20 },
+        { labelKey: "m30", noteKey: "m30Note", age: 30 },
+        { labelKey: "m40", noteKey: "m40Note", age: 40 },
+        { labelKey: "m65", noteKey: "m65Note", age: 65 }
+      ];
+
+      document.getElementById("milestoneBody").innerHTML = items.map(item => {
+        const y = adYear + item.age;
+        return `
+          <tr>
+            <td><strong>${t(currentLang, item.labelKey)}</strong></td>
+            <td>${y}</td>
+            <td>${formatRocYear(y)}</td>
+            <td>${t(currentLang, item.noteKey)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    initSelects();
+    applyStaticI18n();
     syncYearInputToMode();
     calculateAge();
-  }
-
-  function applySample(adYear, month, day) {
-    currentAdYear = adYear;
-    syncYearInputToMode();
-    document.getElementById("birthMonth").value = String(month);
-    document.getElementById("birthDay").value = String(day);
-    calculateAge();
-  }
-
-  function syncDaysAndCalc() {
-    calculateAge();
-  }
-
-  function getReferenceYMD() {
-    const raw = document.getElementById("targetDate").value || "";
-    const parts = raw.split("-");
-    if (parts.length === 3) {
-      const y = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10);
-      const d = parseInt(parts[2], 10);
-      if (!Number.isNaN(y) && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
-        return { y, m, d: Math.min(d, daysInMonth(y, m)) };
-      }
-    }
-    const now = new Date();
-    return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
-  }
-
-  function calculateAge() {
-    const yearInput = document.getElementById("birthYear");
-    const rawVal = yearInput.value.trim();
-    if (rawVal !== "") {
-      const parsed = parseInt(rawVal, 10);
-      if (!Number.isNaN(parsed)) {
-        currentAdYear = calendarMode === "ROC" ? parsed + 1911 : parsed;
-      }
-    }
-
-    const bYear = currentAdYear;
-    const bMonth = parseInt(document.getElementById("birthMonth").value, 10) || 1;
-    const rawDay = parseInt(document.getElementById("birthDay").value, 10) || 1;
-    const bDay = Math.min(rawDay, daysInMonth(bYear, bMonth));
-
-    document.getElementById("yearHint").textContent =
-      calendarMode === "ROC"
-        ? `對應西元 ${bYear} 年`
-        : `對應${formatRocYear(bYear)}`;
-
-    document.getElementById("dateConversionLine").innerHTML =
-      `出生日期對照：<strong>西元 ${bYear} 年 ${bMonth} 月 ${bDay} 日</strong> ｜ <strong>${formatRocYear(bYear)} ${bMonth} 月 ${bDay} 日</strong>`;
-
-    const ref = getReferenceYMD();
-    const birthUtc = toUtcDays(bYear, bMonth, bDay);
-    const refUtc = toUtcDays(ref.y, ref.m, ref.d);
-
-    renderMilestones(bYear);
-
-    if (birthUtc > refUtc) {
-      document.getElementById("exactAge").textContent = "尚未出生";
-      document.getElementById("detailAge").textContent = "出生日期晚於所選基準日，請調整日期。";
-      document.getElementById("nextBirthday").textContent = "--";
-      document.getElementById("nextBirthdayDate").textContent = "--";
-      document.getElementById("zodiacWeek").textContent = "--";
-      document.getElementById("zodiacNote").textContent = "--";
-      document.getElementById("totalDays").textContent = "--";
-      document.getElementById("totalMonths").textContent = "--";
-      return;
-    }
-
-    let years = ref.y - bYear;
-    let months = ref.m - bMonth;
-    let days = ref.d - bDay;
-
-    if (days < 0) {
-      months -= 1;
-      const prevMonth = ref.m === 1 ? 12 : ref.m - 1;
-      const prevYear = ref.m === 1 ? ref.y - 1 : ref.y;
-      days += daysInMonth(prevYear, prevMonth);
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-
-    const totalDaysCount = refUtc - birthUtc;
-    const totalMonthsCount = years * 12 + months;
-
-    // 下次生日
-    let nextYear = ref.y;
-    let nextDay = Math.min(bDay, daysInMonth(nextYear, bMonth));
-    let nextUtc = toUtcDays(nextYear, bMonth, nextDay);
-    if (nextUtc < refUtc) {
-      nextYear += 1;
-      nextDay = Math.min(bDay, daysInMonth(nextYear, bMonth));
-      nextUtc = toUtcDays(nextYear, bMonth, nextDay);
-    }
-    const daysToBday = nextUtc - refUtc;
-
-    // 星期幾（1970-01-01 為星期四，index 4）
-    const weekdayIdx = (((birthUtc - toUtcDays(1970, 1, 1) + 4) % 7) + 7) % 7;
-    const weekday = WEEKDAYS[weekdayIdx];
-    const zodiac = ZODIACS[(((bYear % 12) + 12) % 12)];
-
-    document.getElementById("exactAge").textContent = `${years} 歲`;
-    document.getElementById("detailAge").textContent = `精準年資／年齡：${years} 年 ${months} 個月 ${days} 天`;
-    document.getElementById("nextBirthday").textContent = daysToBday === 0 ? "🎉 今天生日！" : `${daysToBday} 天`;
-    document.getElementById("nextBirthdayDate").textContent =
-      `下次生日：西元 ${nextYear}/${bMonth}/${nextDay}（${formatRocYear(nextYear)}）`;
-    document.getElementById("zodiacWeek").textContent = `${zodiac}年 · ${weekday}`;
-    document.getElementById("zodiacNote").textContent = "依西元年推算生肖（跨年前後請留意農曆節氣）";
-    document.getElementById("totalDays").textContent = `${totalDaysCount.toLocaleString("en-US")} 天`;
-    document.getElementById("totalMonths").textContent = `約 ${totalMonthsCount.toLocaleString("en-US")} 個月`;
-  }
-
-  function renderMilestones(adYear) {
-    const items = [
-      { label: "滿 18 歲", age: 18, note: "成年公民重要年齡點" },
-      { label: "滿 20 歲", age: 20, note: "大學畢業與職涯起步常見階段" },
-      { label: "滿 30 歲", age: 30, note: "職涯與財務規劃常見檢視節點" },
-      { label: "滿 40 歲", age: 40, note: "中壯年健康與資產配置節點" },
-      { label: "滿 65 歲", age: 65, note: "高齡與退休規劃常見參考年齡" }
-    ];
-
-    document.getElementById("milestoneBody").innerHTML = items.map(item => {
-      const y = adYear + item.age;
-      return `
-        <tr>
-          <td><strong>${item.label}</strong></td>
-          <td>西元 ${y} 年</td>
-          <td>${formatRocYear(y)}</td>
-          <td>${item.note}</td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  initSelects();
-  syncYearInputToMode();
-  calculateAge();
-</script>
+  </script>
 </body>
 </html>
