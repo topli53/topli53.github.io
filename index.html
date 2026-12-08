@@ -3,219 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>薪資實領快速試算｜扣款估算、級距概念與薪資單對帳指南</title>
+  <title>💡 生活帳務與決策筆記｜消費選擇、費用分攤與旅遊預算指南</title>
+  <meta name="description" content="專注於日常訂閱與分期決策、合租帳務分攤、旅遊預算規劃與實用小工具的純前端生活筆記站。" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
   <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 820px; margin: 40px auto; padding: 0 16px; line-height: 1.78; color: #1f2937; background: #ffffff; }
-    h1 { margin-bottom: 8px; }
-    h2 { margin-top: 34px; margin-bottom: 12px; font-size: 21px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
-    h3 { margin-top: 20px; margin-bottom: 6px; font-size: 17px; color: #111827; }
-    .tool-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
-    .tool-btn { display: inline-block; padding: 9px 14px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; }
-    .tool-btn:hover { background: #dbeafe; }
-    .box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin: 18px 0; }
-    label { display: block; font-weight: 600; margin-top: 12px; }
-    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 16px; box-sizing: border-box; background: #fff; }
-    button { margin-top: 16px; padding: 11px 18px; background: #111827; color: #fff; border: 0; border-radius: 8px; font-size: 15px; cursor: pointer; }
-    button:hover { background: #374151; }
-    .preset-btn { margin-top: 8px; margin-right: 8px; padding: 7px 12px; background: #e5e7eb; color: #111827; font-size: 13px; border-radius: 6px; }
-    .preset-btn:hover { background: #d1d5db; }
-    .result-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed #e5e7eb; }
-    .total { font-size: 20px; font-weight: 700; color: #059669; border-bottom: 0; padding-top: 12px; }
-    .ad-slot { border: 1px dashed #9ca3af; padding: 16px; text-align: center; color: #6b7280; border-radius: 8px; margin: 20px 0; background: #fafafa; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
-    th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; }
-    th { background: #f3f4f6; font-weight: 600; }
-    .faq-item { border-bottom: 1px solid #e5e7eb; padding: 12px 0; }
-    .faq-item:last-child { border-bottom: 0; }
-    .faq-q { font-weight: 700; color: #111827; margin-bottom: 4px; }
-    .faq-a { margin: 0; color: #374151; font-size: 15px; }
-    .note-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 16px 20px; margin: 18px 0; font-size: 14px; color: #4b5563; }
-    .footer-box { background: #f3f4f6; border-radius: 10px; padding: 18px 20px; margin-top: 24px; font-size: 14px; color: #374151; }
-    ul, ol { padding-left: 22px; }
-    li { margin-bottom: 6px; }
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .nav-wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-size: 19px; font-weight: 800; color: #0f172a; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
+    .nav-links a { color: #334155; text-decoration: none; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
+    .nav-links a:hover { background: var(--primary-bg); color: var(--primary); }
+
+    .hero { max-width: 1040px; margin: 28px auto 0; padding: 0 20px; }
+    .hero-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+    .hero-box h1 { margin: 0 0 8px; font-size: 26px; color: #0f172a; }
+    .hero-box p { margin: 0 0 18px; color: var(--muted); max-width: 740px; }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+    .cat-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn { border: 1px solid var(--border); background: #fff; color: #334155; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .cat-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .search-input { padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; min-width: 230px; }
+
+    .layout { max-width: 1040px; margin: 24px auto 48px; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 24px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+
+    .post-list { display: flex; flex-direction: column; gap: 16px; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: border-color 0.15s; }
+    .post-card:hover { border-color: #93c5fd; }
+    .post-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .badge { background: var(--primary-bg); color: var(--primary); font-weight: 700; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+    .post-title { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+    .post-title a { color: #0f172a; text-decoration: none; }
+    .post-title a:hover { color: var(--primary); }
+    .post-summary { margin: 0 0 14px; color: #475569; font-size: 15px; }
+    .read-more { font-size: 14px; font-weight: 700; color: var(--primary); text-decoration: none; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+    .side-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .side-card h2 { margin: 0 0 12px; font-size: 16px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .tool-link { display: block; padding: 10px 12px; margin-bottom: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: #0f172a; font-weight: 600; font-size: 14px; }
+    .tool-link:hover { background: var(--primary-bg); border-color: #bfdbfe; color: var(--primary); }
+    .tool-link span { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .ad-box { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 18px; text-align: center; font-size: 13px; color: var(--muted); background: #fff; }
+
+    footer { background: var(--card); border-top: 1px solid var(--border); padding: 28px 20px; font-size: 14px; color: var(--muted); }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .footer-inner a { color: #334155; text-decoration: none; margin-right: 14px; font-weight: 600; }
   </style>
 </head>
 <body>
-  <h1>薪資實領快速試算</h1>
-  <p>輸入月薪總額與預估扣款比例或固定金額，快速估算每月大約實領金額，並提供薪資單核對步驟、常見扣款陷阱與投保級距概念參考。</p>
-
-  <div class="tool-bar" aria-label="其他試算工具">
-    <a class="tool-btn" href="/overtime-calc.html">時薪與加班費試算 →</a>
-    <a class="tool-btn" href="/bonus-leave-calc.html">年終與未休特休折現試算 →</a>
-  </div>
-
-  <div class="box">
-    <label for="salary">月薪總額（元）</label>
-    <input id="salary" type="number" value="45000" min="0" step="500" />
-
-    <label for="laborRate">個人勞保自付估算比例（%）</label>
-    <input id="laborRate" type="number" value="2.5" min="0" max="30" step="0.1" />
-
-    <label for="healthRate">個人健保自付估算比例（%）</label>
-    <input id="healthRate" type="number" value="1.6" min="0" max="30" step="0.1" />
-
-    <label for="otherDeduct">其他固定扣款（伙食費／職工福利金／代扣款，元）</label>
-    <input id="otherDeduct" type="number" value="0" min="0" step="100" />
-
-    <button type="button" onclick="calc()">立即試算</button>
-    <div>
-      <span style="font-size: 13px; color: #6b7280; margin-right: 6px;">快速套用範例：</span>
-      <button type="button" class="preset-btn" onclick="applyPreset(35000, 2.5, 1.6, 0)">月薪 35,000（無其他扣款）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(45000, 2.5, 1.6, 1500)">月薪 45,000（扣伙食 1,500）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(65000, 2.5, 1.6, 2000)">月薪 65,000（扣 2,000）</button>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">💡 生活帳務與決策筆記</a>
+      <nav class="nav-links" aria-label="主導覽列">
+        <a href="/">📚 全部指南</a>
+        <a href="/sub-calc.html">🧮 訂閱分期試算</a>
+        <a href="/split-calc.html">⚖️ 費用分攤試算</a>
+        <a href="/budget-calc.html">🗺️ 旅遊預算試算</a>
+        <a href="/about.html">🛡️ 關於與隱私</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="ad-slot">廣告版位預留區（通過廣告審核後替換為廣告碼）</div>
-
-  <div class="box" id="outputBox">
-    <div class="result-row"><span>月薪總額</span><strong id="rGross">$45,000</strong></div>
-    <div class="result-row"><span>預估勞保自付</span><span id="rLabor">-$1,125</span></div>
-    <div class="result-row"><span>預估健保自付</span><span id="rHealth">-$720</span></div>
-    <div class="result-row"><span>其他固定扣款</span><span id="rOther">-$0</span></div>
-    <div class="result-row total"><span>預估實領金額</span><span id="rNet">$43,155</span></div>
-  </div>
-
-  <h2>為什麼「投保級距」跟「總薪資」不是同一件事？</h2>
-  <p>許多上班族在算實領薪水時，最容易直接拿「每月拿到的總薪資」乘上保費比例。實務上，勞保與健保是依照主管機關公告的<strong>投保薪資分級表</strong>對應級距計算，而不是直接對所有名目一體適用：</p>
-  <ul>
-    <li><strong>級距跳動不是連續的：</strong>薪資在某個區間內調整時，投保級距可能落在同一級或跳到下一級，因此保費不會每多一塊錢就線性增加。</li>
-    <li><strong>高低薪都有上下限概念：</strong>投保薪資分級表設有上下限級距，高薪族群在特定級距以上時，保費不會無限隨薪資往上疊加。</li>
-    <li><strong>薪資結構拆分的影響：</strong>公司若將部分金額列為特定津貼或獎金，可能影響投保金額認定或二代健保補充保費的計算基準，實際仍以法規與公司薪資制度為準。</li>
-  </ul>
-
-  <h2>薪資單常見扣款異常與核對重點</h2>
-  <p>每月發薪日對帳時，如果發現實領金額跟預期落差較大，可以先照以下清單排查常見原因：</p>
-  <ul>
-    <li><strong>眷屬依附人數變動：</strong>健保自付額會隨依附眷屬人數增加（通常以一定人數為上限），家人轉入或轉出依附時，當月或次月扣款可能出現變化。</li>
-    <li><strong>請假、遲到與扣薪規則：</strong>事假、病假、家庭照顧假或遲到扣款，各家公司計算基數與扣款方式不同，核對時應先看考勤紀錄與出勤明細。</li>
-    <li><strong>獎金與補充保費門檻：</strong>年終、績效獎金或符合規定的所得項目，若單筆或累計達到扣繳門檻，可能產生補充保費或所得稅扣繳。</li>
-    <li><strong>離到職當月折算：</strong>非完整月份在職時，薪資與部分扣款可能按實際在職日數或計薪天數折算，不能直接拿整月標準套用。</li>
-  </ul>
-
-  <h2>拿到薪資單後怎麼快速對帳？</h2>
-  <p>很多人拿到薪資單時只看最後一行的「實領金額」，其實只要花 3 分鐘分四段核對，就能很快看出有沒有少算或多扣：</p>
-  <ol>
-    <li><strong>先對「應發總額」：</strong>確認底薪、職務津貼、伙食津貼與當月加班費加總起來，是否跟談好的薪資條件或出勤紀錄一致。</li>
-    <li><strong>再看「法定扣款（勞保、健保、自提勞退）」：</strong>對照投保級距與自己是否有眷屬依附、是否有申請個人自願提繳勞退，確認不會出現莫名其妙暴增的扣款。</li>
-    <li><strong>檢查「公司內部或當月異動扣款」：</strong>例如遲到／事病假扣款、職工福利金、團保或預支扣回，遇到不熟悉的項目先向人資或帳務確認名目。</li>
-    <li><strong>最後核對「銀行入帳金額」：</strong>拿薪資單的實領數字跟網銀實際入帳金額比對，確認匯款日期與金額完全吻合。</li>
-  </ol>
-
-  <h2>常見薪資情境拆解</h2>
-  <h3>1. 底薪＋伙食津貼合併看月薪時，扣款會怎麼影響？</h3>
-  <p>實務上有些公司會把月薪拆成「本薪＋伙食津貼」或「底薪＋獎金」。若公司採免稅額度內伙食津貼設計，或投保級距落在不同區間，實際扣款金額未必等於「總月薪 × 固定百分比」。建議先用預設比例抓一個大方向，再拿當月薪資單反推自己實際的扣款習慣。</p>
-
-  <h3>2. 加班多、獎金高的月份，為什麼扣款看起來變多？</h3>
-  <p>當月若有較多加班費或發放獎金，除了應發金額提高之外，部分公司計算扣款或遇到特定所得條件時，可能產生額外扣項或補充保費情境。如果想知道加班時數大概能多賺多少，可以直接點上方「時薪與加班費試算 →」另外算一輪。</p>
-
-  <h3>3. 轉職、調薪或剛滿試用期當月怎麼估？</h3>
-  <p>年中調薪或到職／離職當月如果不是完整月份，薪資單通常會按實際在職天數或計薪天數折算，投保級距也可能在次月才調整。這類月份最適合先把「完整一個月的基準」算出來，再按比例做初步參考。</p>
-
-  <h2>常見扣款說明</h2>
-  <p>台灣上班族每月薪資單上常見的扣款項目，通常包含法定社會保險自付額與公司內部或特定情境扣款：</p>
-  <ul>
-    <li><strong>勞工保險個人自付額：</strong>依投保薪資分級表計算，並非直接用整筆底薪乘上固定百分比，且有投保級距上下限。實際扣款會隨當月投保級距調整。</li>
-    <li><strong>全民健康保險個人自付額：</strong>同樣依投保金額分級計算，若本人有眷屬依附投保，保費會依依附人數增加；若有獎金或符合規定的所得，還可能涉及補充保費。</li>
-    <li><strong>其他固定或變動扣款：</strong>常見如伙食津貼／伙食費抵扣、職工福利金、團保自付、遲到或請假扣款、所得稅扣繳等，各家公司制度不同。</li>
-    <li><strong>勞退 6% 提繳提醒：</strong>雇主提繳的勞工退休金（至少 6%）是由公司負擔，不會從你的薪資實領金額中扣除；只有個人自願提繳的部分才會從薪資中扣出。</li>
-  </ul>
-
-  <h2>試算範例對照</h2>
-  <p>以下以「勞保自付估算 2.5%」、「健保自付估算 1.6%」為預設假設示範，實際金額仍以當期投保級距表與公司薪資明細為準：</p>
-  <table>
-    <thead>
-      <tr>
-        <th>情境範例</th>
-        <th>月薪總額</th>
-        <th>預估勞保（2.5%）</th>
-        <th>預估健保（1.6%）</th>
-        <th>其他扣款</th>
-        <th>預估實領</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>新鮮人／基礎薪資</td>
-        <td>$35,000</td>
-        <td>-$875</td>
-        <td>-$560</td>
-        <td>$0</td>
-        <td><strong>$33,565</strong></td>
-      </tr>
-      <tr>
-        <td>一般上班族＋扣款</td>
-        <td>$45,000</td>
-        <td>-$1,125</td>
-        <td>-$720</td>
-        <td>-$1,500</td>
-        <td><strong>$41,655</strong></td>
-      </tr>
-      <tr>
-        <td>中高階／資深人員</td>
-        <td>$65,000</td>
-        <td>-$1,625</td>
-        <td>-$1,040</td>
-        <td>-$2,000</td>
-        <td><strong>$60,335</strong></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2>常見問題（FAQ）</h2>
-  <div class="box">
-    <div class="faq-item">
-      <div class="faq-q">Q：為什麼試算數字跟薪資單差幾十塊？</div>
-      <p class="faq-a">A：勞健保實際扣款是以「投保薪資分級表」對應級距計算，而不是直接乘上總薪資；加上眷屬依附人數、公司福利扣款或四捨五入方式不同，差幾十塊屬於常見狀況。</p>
+  <section class="hero">
+    <div class="hero-box">
+      <h1>✨ 日常花費、合租分帳與旅遊預算，先算清楚再決定</h1>
+      <p>用簡單好懂的指南與純前端小工具，陪你拆解訂閱制年化成本、零利率分期細節、水電分攤方式與出國預算抓法，讓每一分錢都花得更自在。</p>
+      <div class="filter-bar">
+        <div class="cat-group" id="catGroup">
+          <button class="cat-btn active" data-cat="ALL">✨ 全部文章</button>
+          <button class="cat-btn" data-cat="🛍️ 消費決策">🛍️ 消費決策</button>
+          <button class="cat-btn" data-cat="🧾 帳務分攤">🧾 帳務分攤</button>
+          <button class="cat-btn" data-cat="🧳 旅遊生活">🧳 旅遊生活</button>
+        </div>
+        <input class="search-input" id="searchInput" type="search" placeholder="🔎 搜尋關鍵字（如：訂閱、分期、水電）" />
+      </div>
     </div>
-    <div class="faq-item">
-      <div class="faq-q">Q：勞退 6% 算扣款嗎？</div>
-      <p class="faq-a">A：雇主提繳的至少 6% 勞工退休金是由公司額外負擔，不會扣你的實領薪水；只有你自己額外申請「個人自願提繳」的部分，才會從薪資裡扣出來。</p>
+  </section>
+
+  <main class="layout">
+    <section class="post-list" id="postList" aria-label="文章列表"></section>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h2>🧰 實用生活小工具</h2>
+        <a class="tool-link" href="/sub-calc.html">
+          🧮 訂閱與分期成本試算
+          <span>看懂月費年化總額與每次使用成本</span>
+        </a>
+        <a class="tool-link" href="/split-calc.html">
+          ⚖️ 帳務與費用分攤試算
+          <span>快速計算合租、聚餐或家用分算金額</span>
+        </a>
+        <a class="tool-link" href="/budget-calc.html">
+          🗺️ 旅遊與日常預算試算
+          <span>抓出硬成本、日額花費與彈性預備金</span>
+        </a>
+      </div>
+
+      <div class="ad-box">📢 側邊廣告版位預留區</div>
+
+      <div class="side-card">
+        <h2>📌 網站聲明</h2>
+        <p style="margin: 0; font-size: 13px; color: #475569;">本站文章與計算工具皆為生活決策與估算參考，實際金額、費率與合約條款仍以各平台、店家或官方公告為準。</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 生活帳務與決策筆記 · 🔒 所有試算皆於瀏覽器本機運算不留存資料</div>
+      <div>
+        <a href="/about.html">關於本站</a>
+        <a href="/about.html#privacy">隱私權政策</a>
+        <a href="/about.html#contact">聯絡我們</a>
+      </div>
     </div>
-    <div class="faq-item">
-      <div class="faq-q">Q：資料會不會被存起來？</div>
-      <p class="faq-a">A：不會。所有試算都在你的瀏覽器本機端直接完成，不會把你輸入的薪資或扣款數字傳送到伺服器儲存。</p>
-    </div>
-  </div>
+  </footer>
 
-  <h2>免責聲明與隱私說明</h2>
-  <div class="note-box">
-    <p style="margin-top: 0;"><strong>試算僅供參考：</strong>本網頁提供的計算結果為簡化估算模型，未逐一對應最新勞保／健保投保薪資分級表、眷屬人數、補充保費、所得稅扣繳或個別企業薪資制度。實際發放金額請以公司正式薪資單及主管機關最新公告為準。</p>
-    <p style="margin-bottom: 0;"><strong>本機運算不留存資料：</strong>所有輸入數字與試算皆在你的瀏覽器本機端即時計算，不會將你輸入的薪資金額上傳或儲存至本工具伺服器。</p>
-  </div>
-
-  <div class="footer-box">
-    <h3 style="margin-top: 0;">關於本站與聯絡方式</h3>
-    <p style="margin: 6px 0;">本網站由個人開發維護，提供日常薪資實領、加班費與年終／特休折現的純前端快速估算工具，免註冊、不需安裝程式。</p>
-    <p style="margin: 6px 0;"><strong>隱私與廣告說明：</strong>計算機輸入資料僅在瀏覽器本機運算；若網站通過廣告審核並顯示廣告，第三方廣告服務可能會使用 Cookie 或類似技術提供相關廣告與成效統計。</p>
-    <p style="margin: 6px 0 0;"><strong>問題回報／聯絡信箱：</strong>若發現計算邏輯或文字說明有誤，歡迎來信至 <code>tsunghsien1012@gmail.com</code>。</p>
-  </div>
-
+  <script src="/blog-data.js"></script>
   <script>
-    function fmt(n) {
-      return "$" + Math.round(n).toLocaleString("en-US");
-    }
-    function calc() {
-      const gross = Number(document.getElementById("salary").value) || 0;
-      const labor = gross * ((Number(document.getElementById("laborRate").value) || 0) / 100);
-      const health = gross * ((Number(document.getElementById("healthRate").value) || 0) / 100);
-      const other = Number(document.getElementById("otherDeduct").value) || 0;
-      const net = gross - labor - health - other;
+    let currentCat = "ALL";
+    let keyword = "";
 
-      document.getElementById("rGross").textContent = fmt(gross);
-      document.getElementById("rLabor").textContent = "-" + fmt(labor);
-      document.getElementById("rHealth").textContent = "-" + fmt(health);
-      document.getElementById("rOther").textContent = "-" + fmt(other);
-      document.getElementById("rNet").textContent = fmt(net);
+    function renderPosts() {
+      const listEl = document.getElementById("postList");
+      const filtered = BLOG_POSTS.filter(post => {
+        const matchCat = currentCat === "ALL" || post.category === currentCat;
+        const q = keyword.trim().toLowerCase();
+        const matchKey = !q ||
+          post.title.toLowerCase().includes(q) ||
+          post.summary.toLowerCase().includes(q) ||
+          post.content.toLowerCase().includes(q);
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="post-card"><p style="margin:0;color:#64748b;">🔍 找不到符合條件的文章，請切換分類或清除搜尋關鍵字。</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(post => `
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="badge">${post.category}</span>
+            <span>🗓️ ${post.date}</span>
+            <span>· ⏱️ ${post.readTime}</span>
+          </div>
+          <h2 class="post-title"><a href="/post.html?id=${encodeURIComponent(post.id)}">${post.title}</a></h2>
+          <p class="post-summary">${post.summary}</p>
+          <a class="read-more" href="/post.html?id=${encodeURIComponent(post.id)}">閱讀完整指南 →</a>
+        </article>
+      `).join("");
     }
-    function applyPreset(gross, laborRate, healthRate, otherDeduct) {
-      document.getElementById("salary").value = gross;
-      document.getElementById("laborRate").value = laborRate;
-      document.getElementById("healthRate").value = healthRate;
-      document.getElementById("otherDeduct").value = otherDeduct;
-      calc();
-    }
+
+    document.getElementById("catGroup").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("cat-btn")) return;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentCat = e.target.dataset.cat;
+      renderPosts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      keyword = e.target.value;
+      renderPosts();
+    });
+
+    renderPosts();
   </script>
 </body>
 </html>
