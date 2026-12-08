@@ -1,14 +1,105 @@
-const I18N_STRINGS = {
+const SITE_I18N = {
   "zh-Hant": {
-    pageTitle: "🎂 西元／民國年齡計算器｜精準實歲、生肖與下次生日倒數",
+    // 共用導覽與品牌
     brand: "💡 生活帳務與決策筆記",
     navHome: "📚 全部指南",
     navAge: "🎂 年齡計算器",
     navEmoji: "😀 Emoji 大全",
     navSub: "🧮 訂閱分期",
+    navSplit: "⚖️ 費用分攤",
+    navBudget: "🗺️ 旅遊預算",
     navAbout: "🛡️ 關於本站",
-    h1: "🎂 西元／民國年齡計算器",
-    sub: "支援「西元」與「民國」年份切換，快速算出精準實歲（年／月／日）、對應西元與民國出生年、生肖與下次生日倒數天數。",
+    adSlot: "📢 廣告版位預留區",
+
+    // 首頁 index.html
+    homeTitle: "💡 生活帳務與決策筆記｜薪資、訂閱、分帳、旅遊預算與實用工具",
+    homeH1: "💡 生活帳務與決策筆記",
+    homeSub: "把日常花費、訂閱分期、合租分帳、出遊預算與實用小工具整理成可試算的決策指南。",
+    homeAllPosts: "📖 精選決策指南",
+    homeToolsHeading: "🧰 線上試算與實用工具",
+    homeToolAgeDesc: "雙向換算西元／民國年、精準實歲與生日倒數",
+    homeToolEmojiDesc: "分類瀏覽與一鍵複製常用 Emoji",
+    homeToolSubDesc: "計算年化訂閱費、每次使用成本與分期攤還",
+    homeToolSplitDesc: "固定帳單均分＋變動費用比例分算",
+    homeToolBudgetDesc: "估算硬成本、每日花費與彈性預備金",
+
+    // 訂閱與分期 sub-calc.html
+    subPageTitle: "🧮 訂閱與分期成本試算",
+    subH1: "🧮 訂閱與分期成本試算",
+    subDesc: "快速看懂訂閱制的年化支出、每次使用成本，以及分期付款的每期攤還金額。",
+    subCard1Title: "💳 訂閱制年化與使用成本",
+    subMonthlyLabel: "每月訂閱費用（元）",
+    subUsesLabel: "每月大約使用次數",
+    subBtn1: "計算訂閱成本",
+    subYearTotal: "一年累計支出（12 個月）",
+    subPerUse: "每次使用平均成本",
+    subPerUseUnit: " / 次",
+    subCard2Title: "🏷️ 分期攤還試算",
+    subInstTotalLabel: "商品總金額（元）",
+    subInstMonthsLabel: "分期期數（月）",
+    subInstFeeLabel: "總手續費／利息金額（元，零利率填 0）",
+    subBtn2: "計算分期攤還",
+    subGrandTotal: "含手續費總支付金額",
+    subPerMonth: "每期約需支付",
+    subPerMonthUnit: " / 期",
+
+    // 費用分攤 split-calc.html
+    splitPageTitle: "⚖️ 帳務與費用分攤試算",
+    splitH1: "⚖️ 帳務與費用分攤試算",
+    splitDesc: "支援「固定共同費用平均分攤」＋「變動／高耗電費用依比例分算」，適合合租水電、家庭帳單或聚餐分帳。",
+    splitBaseLabel: "固定／共同帳單總額（元，如網路、水費）",
+    splitPeopleLabel: "共同分攤人數",
+    splitVarLabel: "變動／高耗電帳單總額（元，如冷氣電費）",
+    splitPctLabel: "A 方負擔變動費用比例（%，B 方自動為其餘比例）",
+    splitBtn: "立即計算分攤",
+    splitBaseEach: "共同帳單每人平均",
+    splitPerPerson: " / 人",
+    splitATotal: "A 方應付總額（含變動 {pct}%）",
+    splitBTotal: "B 方應付總額（含變動 {pct}%）",
+    splitGrandTotal: "本帳單合計",
+
+    // 旅遊預算 budget-calc.html
+    budgetPageTitle: "🗺️ 旅遊與日常預算試算",
+    budgetH1: "🗺️ 旅遊與日常預算試算",
+    budgetDesc: "先抓出交通住宿等硬成本與每日餐飲交通，再加上彈性預備金，降低出遊超支機率。",
+    budgetDaysLabel: "旅遊／規劃天數（天）",
+    budgetFixedLabel: "固定硬成本總額（元，機票/車票/住宿/保險）",
+    budgetFoodLabel: "預估每日餐飲與點心（元/天）",
+    budgetTransLabel: "預估每日市內交通與門票（元/天）",
+    budgetBufferLabel: "彈性預備金比例（%，建議 10%～15%）",
+    budgetBtn: "立即估算總預算",
+    budgetFixedOut: "固定硬成本",
+    budgetVarOut: "{days} 天餐飲與交通小計",
+    budgetBufferOut: "彈性預備金（{pct}%）",
+    budgetTotalOut: "建議準備總預算",
+
+    // Emoji 大全 emoji-picker.html
+    emojiPageTitle: "😀 Emoji 大全一鍵複製",
+    emojiH1: "😀 Emoji 大全一鍵複製",
+    emojiDesc: "點一下任一 Emoji 即可複製到剪貼簿，適合貼文、筆記、聊天與待辦清單分類。",
+    emojiCopied: "已複製：{emoji}",
+    emojiCatFace: "表情與情緒",
+    emojiCatHand: "手勢與互動",
+    emojiCatWork: "工作與生活",
+    emojiCatMoney: "帳務與決策",
+
+    // 關於與隱私權 about.html
+    aboutPageTitle: "🛡️ 關於本站與隱私權說明",
+    aboutH1: "🛡️ 關於本站與隱私權說明",
+    aboutDesc: "本站提供日常帳務、訂閱分期、費用分攤、旅遊預算、曆法年齡換算與實用小工具。",
+    aboutPrivacyTitle: "隱私權與 Cookie 說明",
+    aboutPrivacyBody: "本站在瀏覽器端執行計算與語言偏好儲存（localStorage），並可能使用 Google AdSense 等廣告服務與 Cookie 顯示相關廣告。",
+
+    // 文章內頁 post.html
+    postPageTitle: "📖 指南全文閱讀",
+    postBackHome: "← 回到全部指南",
+    postNotFoundTitle: "找不到這篇文章",
+    postNotFoundBody: "請返回首頁重新選擇指南文章。",
+
+    // 年齡計算器 age-calc.html
+    agePageTitle: "🎂 西元／民國年齡計算器｜精準實歲、生肖與下次生日倒數",
+    ageH1: "🎂 西元／民國年齡計算器",
+    ageSub: "支援「西元」與「民國」年份切換，快速算出精準實歲（年／月／日）、對應西元與民國出生年、生肖與下次生日倒數天數。",
     btnAD: "🌐 西元曆輸入",
     btnROC: "🇹🇼 民國曆輸入",
     yearLabelAD: "出生西元年（如 1995）",
@@ -30,7 +121,6 @@ const I18N_STRINGS = {
     thAD: "對應西元年",
     thROC: "對應民國年",
     thNote: "備註說明",
-    adSlot: "📢 廣告版位預留區",
     tipsTitle: "💡 西元與民國換算小提醒",
     tip1: "<strong>換算公式：</strong>台灣民國紀年以 1912 年為民國 1 年，因此<strong>西元年 − 1911 = 民國年</strong>（例如 2026 − 1911 = 民國 115 年）；反過來<strong>民國年 + 1911 = 西元年</strong>。",
     tip2: "<strong>實歲與虛歲差異：</strong>「實歲」依實際出生年月日計算，每過一個生日加 1 歲；傳統「虛歲」則常以出生算 1 歲、每逢農曆新年加 1 歲，兩者可能相差 1～2 歲。",
@@ -68,15 +158,97 @@ const I18N_STRINGS = {
     m65Note: "高齡與退休規劃常見參考年齡"
   },
   "en": {
-    pageTitle: "🎂 Gregorian / ROC Age Calculator | Exact Age, Zodiac & Birthday Countdown",
     brand: "💡 Daily Life & Decisions",
     navHome: "📚 Guides",
     navAge: "🎂 Age Calc",
     navEmoji: "😀 Emoji Hub",
     navSub: "🧮 Sub & Split",
+    navSplit: "⚖️ Split Bill",
+    navBudget: "🗺️ Trip Budget",
     navAbout: "🛡️ About",
-    h1: "🎂 Gregorian / ROC Age Calculator",
-    sub: "Switch between Gregorian (AD) and Taiwan ROC years to calculate exact age (years/months/days), zodiac sign, and days until your next birthday.",
+    adSlot: "📢 Ad Slot Placeholder",
+
+    homeTitle: "💡 Daily Life & Decisions | Budgeting, Subscriptions, Split Bills, Travel & Tools",
+    homeH1: "💡 Daily Life & Decisions",
+    homeSub: "Practical guides and interactive calculators for subscriptions, shared bills, trip budgets, age conversion, and quick utilities.",
+    homeAllPosts: "📖 Featured Guides",
+    homeToolsHeading: "🧰 Calculators & Utilities",
+    homeToolAgeDesc: "Convert AD/ROC years, exact age, and birthday countdown",
+    homeToolEmojiDesc: "Browse and one-click copy everyday emojis",
+    homeToolSubDesc: "Annualize subscriptions, cost per use, and installments",
+    homeToolSplitDesc: "Split fixed bills evenly and variable bills by share",
+    homeToolBudgetDesc: "Estimate fixed costs, daily spend, and buffer",
+
+    subPageTitle: "🧮 Subscription & Installment Calculator",
+    subH1: "🧮 Subscription & Installment Calculator",
+    subDesc: "Check annualized subscription cost, cost per use, and monthly installment payments.",
+    subCard1Title: "💳 Subscription Cost",
+    subMonthlyLabel: "Monthly subscription fee",
+    subUsesLabel: "Estimated uses per month",
+    subBtn1: "Calculate Subscription",
+    subYearTotal: "12-month total cost",
+    subPerUse: "Average cost per use",
+    subPerUseUnit: " / use",
+    subCard2Title: "🏷️ Installment Breakdown",
+    subInstTotalLabel: "Total item price",
+    subInstMonthsLabel: "Number of months",
+    subInstFeeLabel: "Total interest / fee (0 if zero-interest)",
+    subBtn2: "Calculate Installment",
+    subGrandTotal: "Total payable (incl. fees)",
+    subPerMonth: "Estimated payment per period",
+    subPerMonthUnit: " / mo",
+
+    splitPageTitle: "⚖️ Shared Bill & Split Calculator",
+    splitH1: "⚖️ Shared Bill & Split Calculator",
+    splitDesc: "Split fixed shared costs evenly plus variable costs by custom percentage—ideal for roommates, families, or group meals.",
+    splitBaseLabel: "Fixed / shared bill total (e.g., internet, water)",
+    splitPeopleLabel: "Number of people sharing",
+    splitVarLabel: "Variable bill total (e.g., electricity / AC)",
+    splitPctLabel: "Party A share of variable bill (%, Party B gets the rest)",
+    splitBtn: "Calculate Split",
+    splitBaseEach: "Fixed cost per person",
+    splitPerPerson: " / person",
+    splitATotal: "Party A total (incl. {pct}% variable)",
+    splitBTotal: "Party B total (incl. {pct}% variable)",
+    splitGrandTotal: "Combined bill total",
+
+    budgetPageTitle: "🗺️ Trip & Daily Budget Calculator",
+    budgetH1: "🗺️ Trip & Daily Budget Calculator",
+    budgetDesc: "Combine fixed bookings with daily food and transit estimates plus a buffer to avoid overspending.",
+    budgetDaysLabel: "Number of days",
+    budgetFixedLabel: "Fixed costs total (flights, rail, lodging, insurance)",
+    budgetFoodLabel: "Estimated daily food & snacks",
+    budgetTransLabel: "Estimated daily transit & tickets",
+    budgetBufferLabel: "Buffer percentage (%, 10%–15% recommended)",
+    budgetBtn: "Estimate Total Budget",
+    budgetFixedOut: "Fixed costs",
+    budgetVarOut: "{days}-day food & transit subtotal",
+    budgetBufferOut: "Buffer ({pct}%)",
+    budgetTotalOut: "Recommended total budget",
+
+    emojiPageTitle: "😀 One-Click Emoji Picker",
+    emojiH1: "😀 One-Click Emoji Picker",
+    emojiDesc: "Click any emoji to copy it to your clipboard for posts, notes, chats, and checklists.",
+    emojiCopied: "Copied: {emoji}",
+    emojiCatFace: "Faces & Emotions",
+    emojiCatHand: "Gestures",
+    emojiCatWork: "Work & Life",
+    emojiCatMoney: "Finance & Decisions",
+
+    aboutPageTitle: "🛡️ About & Privacy Policy",
+    aboutH1: "🛡️ About & Privacy Policy",
+    aboutDesc: "Interactive calculators and everyday decision guides with browser-based calculations and language storage.",
+    aboutPrivacyTitle: "Privacy & Cookies",
+    aboutPrivacyBody: "Calculations and language preferences (localStorage) run in your browser. Third-party ad services such as Google AdSense may use cookies to serve ads.",
+
+    postPageTitle: "📖 Guide Article",
+    postBackHome: "← Back to All Guides",
+    postNotFoundTitle: "Guide Not Found",
+    postNotFoundBody: "Please return to the home page to pick a guide.",
+
+    agePageTitle: "🎂 Gregorian / ROC Age Calculator | Exact Age, Zodiac & Birthday Countdown",
+    ageH1: "🎂 Gregorian / ROC Age Calculator",
+    ageSub: "Switch between Gregorian (AD) and Taiwan ROC years to calculate exact age (years/months/days), zodiac sign, and days until your next birthday.",
     btnAD: "🌐 Gregorian (AD)",
     btnROC: "🇹🇼 Taiwan ROC",
     yearLabelAD: "Birth Year (AD, e.g. 1995)",
@@ -98,7 +270,6 @@ const I18N_STRINGS = {
     thAD: "Gregorian (AD)",
     thROC: "Taiwan ROC",
     thNote: "Notes",
-    adSlot: "📢 Ad Slot Placeholder",
     tipsTitle: "💡 Quick Conversion Notes",
     tip1: "<strong>Formula:</strong> Taiwan ROC year 1 is 1912 AD, so <strong>AD Year − 1911 = ROC Year</strong> (e.g., 2026 − 1911 = ROC 115), and <strong>ROC Year + 1911 = AD Year</strong>.",
     tip2: "<strong>Age Conventions:</strong> Exact age increases on your birthday each year, whereas traditional East Asian age counting can differ by 1–2 years around Lunar New Year.",
@@ -136,15 +307,97 @@ const I18N_STRINGS = {
     m65Note: "Retirement planning reference"
   },
   "ja": {
-    pageTitle: "🎂 西暦・民国年齢計算ツール｜満年齢・干支・次の誕生日カウントダウン",
     brand: "💡 生活と意思決定ノート",
     navHome: "📚 ガイド一覧",
     navAge: "🎂 年齢計算",
     navEmoji: "😀 絵文字一覧",
     navSub: "🧮 サブスク・割り勘",
+    navSplit: "⚖️ 費用分担",
+    navBudget: "🗺️ 旅行予算",
     navAbout: "🛡️ サイト情報",
-    h1: "🎂 西暦・民国年齢計算ツール",
-    sub: "西暦と台湾民国暦を切り替えて、満年齢（年・月・日）、西暦／民国年対応、干支、次の誕生日までの日数を素早く計算します。",
+    adSlot: "📢 広告枠プレースホルダー",
+
+    homeTitle: "💡 生活と意思決定ノート｜家計・サブスク・割り勘・旅行予算・便利ツール",
+    homeH1: "💡 生活と意思決定ノート",
+    homeSub: "サブスク、割り勘、旅行予算、年齢換算、絵文字コピーなどをすぐ試せるガイドとツール集です。",
+    homeAllPosts: "📖 注目ガイド",
+    homeToolsHeading: "🧰 計算・便利ツール",
+    homeToolAgeDesc: "西暦・民国年換算、満年齢、次の誕生日カウントダウン",
+    homeToolEmojiDesc: "よく使う絵文字を分類別にワンクリックコピー",
+    homeToolSubDesc: "年間サブスク費・利用1回あたり・分割払いを計算",
+    homeToolSplitDesc: "固定費の均等割＋変動費の割合分担を計算",
+    homeToolBudgetDesc: "固定費・1日あたり費用・予備費を見積もり",
+
+    subPageTitle: "🧮 サブスク・分割払い計算ツール",
+    subH1: "🧮 サブスク・分割払い計算ツール",
+    subDesc: "サブスクの年間合計・利用1回あたりコストと、分割払いの毎回支払額を確認できます。",
+    subCard1Title: "💳 サブスクコスト計算",
+    subMonthlyLabel: "月額サブスク料金",
+    subUsesLabel: "月あたりの利用回数目安",
+    subBtn1: "サブスクを計算",
+    subYearTotal: "12ヶ月累計額",
+    subPerUse: "1回あたり平均コスト",
+    subPerUseUnit: " / 回",
+    subCard2Title: "🏷️ 分割払い計算",
+    subInstTotalLabel: "商品総額",
+    subInstMonthsLabel: "分割回数（月）",
+    subInstFeeLabel: "手数料・利息合計（金利0なら0）",
+    subBtn2: "分割払いを計算",
+    subGrandTotal: "手数料込み支払総額",
+    subPerMonth: "1回あたり目安",
+    subPerMonthUnit: " / 回",
+
+    splitPageTitle: "⚖️ 費用分担・割り勘計算ツール",
+    splitH1: "⚖️ 費用分担・割り勘計算ツール",
+    splitDesc: "固定費の均等割と変動費の割合分担に対応。ルームシェア、家族、グループ会計に便利です。",
+    splitBaseLabel: "固定・共通費合計（ネット・水道など）",
+    splitPeopleLabel: "分担人数",
+    splitVarLabel: "変動費合計（電気・冷暖房など）",
+    splitPctLabel: "A側の変動費負担割合（%、残りがB側）",
+    splitBtn: "分担額を計算",
+    splitBaseEach: "共通費1人あたり",
+    splitPerPerson: " / 人",
+    splitATotal: "A側合計（変動 {pct}% 込）",
+    splitBTotal: "B側合計（変動 {pct}% 込）",
+    splitGrandTotal: "請求合計",
+
+    budgetPageTitle: "🗺️ 旅行・日常予算計算ツール",
+    budgetH1: "🗺️ 旅行・日常予算計算ツール",
+    budgetDesc: "予約などの固定費と1日あたりの食費・交通費、予備費をまとめて予算オーバーを防ぎます。",
+    budgetDaysLabel: "日数",
+    budgetFixedLabel: "固定費合計（航空券・鉄道・宿泊・保険）",
+    budgetFoodLabel: "1日あたりの食費目安",
+    budgetTransLabel: "1日あたりの交通・入場料目安",
+    budgetBufferLabel: "予備費の割合（%、10〜15%目安）",
+    budgetBtn: "総予算を計算",
+    budgetFixedOut: "固定費",
+    budgetVarOut: "{days}日間の食費・交通費小計",
+    budgetBufferOut: "予備費（{pct}%）",
+    budgetTotalOut: "推奨総予算",
+
+    emojiPageTitle: "😀 絵文字ワンクリックコピー",
+    emojiH1: "😀 絵文字ワンクリックコピー",
+    emojiDesc: "絵文字をクリックするとクリップボードにコピーされます。投稿やメモ、チャットにどうぞ。",
+    emojiCopied: "コピーしました：{emoji}",
+    emojiCatFace: "表情・感情",
+    emojiCatHand: "ジェスチャー",
+    emojiCatWork: "仕事・生活",
+    emojiCatMoney: "お金・意思決定",
+
+    aboutPageTitle: "🛡️ サイト情報・プライバシーポリシー",
+    aboutH1: "🛡️ サイト情報・プライバシーポリシー",
+    aboutDesc: "ブラウザ上で動作する各種計算ツールと意思決定ガイドを提供しています。",
+    aboutPrivacyTitle: "プライバシーとCookieについて",
+    aboutPrivacyBody: "計算処理や言語設定（localStorage）はブラウザ内で行われます。Google AdSenseなどの広告配信でCookieが使用される場合があります。",
+
+    postPageTitle: "📖 ガイド記事",
+    postBackHome: "← ガイド一覧へ戻る",
+    postNotFoundTitle: "記事が見つかりません",
+    postNotFoundBody: "一覧ページから記事を選び直してください。",
+
+    agePageTitle: "🎂 西暦・民国年齢計算ツール｜満年齢・干支・次の誕生日カウントダウン",
+    ageH1: "🎂 西暦・民国年齢計算ツール",
+    ageSub: "西暦と台湾民国暦を切り替えて、満年齢（年・月・日）、西暦／民国年対応、干支、次の誕生日までの日数を素早く計算します。",
     btnAD: "🌐 西暦入力",
     btnROC: "🇹🇼 民国暦入力",
     yearLabelAD: "生年（西暦・例 1995）",
@@ -166,7 +419,6 @@ const I18N_STRINGS = {
     thAD: "西暦",
     thROC: "民国暦",
     thNote: "メモ",
-    adSlot: "📢 広告枠プレースホルダー",
     tipsTitle: "💡 西暦・民国換算のポイント",
     tip1: "<strong>換算式：</strong>民国1年は西暦1912年のため、<strong>西暦 − 1911 ＝ 民国年</strong>（例：2026 − 1911 ＝ 民国115年）、<strong>民国年 ＋ 1911 ＝ 西暦</strong>です。",
     tip2: "<strong>満年齢と数え年：</strong>満年齢は誕生日に1歳増えます。旧暦・数え年とは年末年始をまたぐ場合に差が出ることがあります。",
@@ -205,13 +457,49 @@ const I18N_STRINGS = {
   }
 };
 
-function getSavedLang() {
+function getSiteLang() {
   const saved = localStorage.getItem("site_lang");
-  if (saved && I18N_STRINGS[saved]) return saved;
-  return "zh-Hant";
+  return saved && SITE_I18N[saved] ? saved : "zh-Hant";
 }
 
-function t(lang, key) {
-  const dict = I18N_STRINGS[lang] || I18N_STRINGS["zh-Hant"];
-  return dict[key] !== undefined ? dict[key] : I18N_STRINGS["zh-Hant"][key] || "";
+function setSiteLang(lang) {
+  const next = SITE_I18N[lang] ? lang : "zh-Hant";
+  localStorage.setItem("site_lang", next);
+  return next;
+}
+
+function tr(lang, key, vars = {}) {
+  const dict = SITE_I18N[lang] || SITE_I18N["zh-Hant"];
+  let str = dict[key] !== undefined ? dict[key] : (SITE_I18N["zh-Hant"][key] || "");
+  Object.keys(vars).forEach(k => {
+    str = str.replaceAll(`{${k}}`, vars[k]);
+  });
+  return str;
+}
+
+function applySiteI18n(lang = getSiteLang()) {
+  document.documentElement.lang = lang;
+  const sel = document.getElementById("siteLangSelect");
+  if (sel) sel.value = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    const val = tr(lang, key);
+    if (el.tagName === "TITLE") {
+      document.title = val;
+    } else if (val.includes("<")) {
+      el.innerHTML = val;
+    } else {
+      el.textContent = val;
+    }
+  });
+}
+
+function renderLangSwitcherHtml() {
+  return `
+    <select id="siteLangSelect" aria-label="Language / 語言" onchange="onSiteLangChange(this.value)" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer;">
+      <option value="zh-Hant">繁體中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+    </select>
+  `;
 }
