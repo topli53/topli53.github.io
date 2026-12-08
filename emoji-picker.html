@@ -3,293 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>😀 Emoji 大全一鍵複製工具｜分類篩選、中文搜尋與組合複製</title>
-  <meta name="description" content="免費線上 Emoji 大全，支援中文關鍵字搜尋、分類瀏覽、一鍵點擊複製與多選組合複製，寫貼文、聊天、做筆記超方便。" />
+  <title data-i18n="emojiPageTitle">😀 Emoji 大全一鍵複製</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-bg: #eff6ff;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
-    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-    .nav-wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { font-size: 19px; font-weight: 800; color: #0f172a; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
-    .nav-links a { color: #334155; text-decoration: none; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
-    .nav-links a:hover, .nav-links a.active { background: var(--primary-bg); color: var(--primary); }
-
-    main { max-width: 1040px; margin: 28px auto 48px; padding: 0 20px; }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
-    h1 { margin: 0 0 8px; font-size: 26px; color: #0f172a; }
-    .sub { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
-
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .cat-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-btn { border: 1px solid var(--border); background: #fff; color: #334155; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .cat-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .search-input { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; min-width: 240px; }
-
-    .combo-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
-    .combo-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 18px; background: #fff; }
-    .btn { padding: 8px 14px; border: 0; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #1e40af; }
-    .btn-ghost { background: #e2e8f0; color: #334155; }
-    .btn-ghost:hover { background: #cbd5e1; }
-
-    .recent-wrap { margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-    .recent-chip { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 20px; cursor: pointer; }
-    .recent-chip:hover { border-color: #93c5fd; background: var(--primary-bg); }
-
-    .emoji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
-    .emoji-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; transition: transform 0.1s, border-color 0.15s, background 0.15s; user-select: none; }
-    .emoji-card:hover { border-color: #60a5fa; background: var(--primary-bg); transform: translateY(-2px); }
-    .emoji-char { font-size: 32px; line-height: 1.2; display: block; margin-bottom: 6px; }
-    .emoji-name { font-size: 12px; color: #475569; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .ad-slot { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 16px; text-align: center; color: #64748b; font-size: 13px; margin: 20px 0; background: #fff; }
-    .guide h2 { font-size: 19px; margin-top: 20px; margin-bottom: 8px; color: #0f172a; }
-    .guide p, .guide li { font-size: 15px; color: #334155; }
-
-    .toast { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50; }
-    .toast.show { opacity: 1; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.75; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
+    .nav-wrap { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-size: 18px; font-weight: 800; color: #0f172a; text-decoration: none; }
+    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .nav-links a { color: #334155; text-decoration: none; font-weight: 600; font-size: 14px; margin-left: 10px; }
+    main { max-width: 960px; margin: 28px auto 48px; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; margin-bottom: 18px; }
+    h1 { margin: 0 0 6px; font-size: 25px; color: #0f172a; }
+    .sub { margin: 0 0 12px; color: #64748b; }
+    .toast { min-height: 24px; font-size: 14px; font-weight: 700; color: #059669; margin-bottom: 10px; }
+    h2 { margin: 18px 0 10px; font-size: 17px; color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
+    .emoji-btn { font-size: 26px; padding: 10px 6px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; cursor: pointer; }
+    .emoji-btn:hover { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="/">💡 生活帳務與決策筆記</a>
-      <nav class="nav-links" aria-label="主導覽列">
-        <a href="/">📚 全部指南</a>
-        <a href="/emoji-picker.html" class="active">😀 Emoji 大全</a>
-        <a href="/sub-calc.html">🧮 訂閱分期</a>
-        <a href="/split-calc.html">⚖️ 費用分攤</a>
-        <a href="/about.html">🛡️ 關於本站</a>
-      </nav>
+      <a class="brand" href="/" data-i18n="brand">💡 生活帳務與決策筆記</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="/" data-i18n="navHome">📚 全部指南</a>
+          <a href="/age-calc.html" data-i18n="navAge">🎂 年齡計算器</a>
+          <a href="/sub-calc.html" data-i18n="navSub">🧮 訂閱分期</a>
+          <a href="/about.html" data-i18n="navAbout">🛡️ 關於本站</a>
+        </nav>
+        <select id="siteLangSelect" aria-label="Language" onchange="onSiteLangChange(this.value)" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer;">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="panel">
-      <h1>😀 Emoji 大全一鍵複製工具</h1>
-      <p class="sub">點擊任意 Emoji 立即複製到剪貼簿，同時自動加入上方「組合列」，方便寫社群貼文、筆記標題或聊天訊息一次複製整排符號。</p>
-
-      <div class="combo-bar">
-        <span style="font-size:13px;font-weight:700;color:#334155;">✨ 組合暫存列：</span>
-        <input id="comboInput" class="combo-input" type="text" placeholder="點擊下方 Emoji 會自動累積在這裡..." />
-        <button type="button" class="btn btn-primary" onclick="copyCombo()">📋 複製整排</button>
-        <button type="button" class="btn btn-ghost" onclick="clearCombo()">清空</button>
-      </div>
-
-      <div class="recent-wrap" id="recentWrap" style="display:none;">
-        <span>🕒 最近複製：</span>
-        <div id="recentList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      </div>
-
-      <div class="controls">
-        <div class="cat-group" id="catGroup">
-          <button class="cat-btn active" data-cat="ALL">✨ 全部</button>
-          <button class="cat-btn" data-cat="表情">😀 表情情緒</button>
-          <button class="cat-btn" data-cat="手勢">👍 手勢互動</button>
-          <button class="cat-btn" data-cat="理財工作">💼 理財工作</button>
-          <button class="cat-btn" data-cat="美食生活">🍜 美食生活</button>
-          <button class="cat-btn" data-cat="旅遊自然">✈️ 旅遊自然</button>
-          <button class="cat-btn" data-cat="符號標記">✅ 符號標記</button>
-        </div>
-        <input id="searchInput" class="search-input" type="search" placeholder="🔎 輸入中文搜尋（如：愛心、錢、打勾）" />
-      </div>
-
-      <div class="emoji-grid" id="emojiGrid"></div>
-    </section>
-
-    <div class="ad-slot">📢 廣告版位預留區</div>
-
-    <section class="panel guide">
-      <h2>💡 寫文章、做筆記與排版的 Emoji 搭配技巧</h2>
-      <ul>
-        <li><strong>標題開頭放 1 個視覺錨點：</strong>在段落或文章標題最前面放一個與主題相關的 Emoji（例如 💳 談消費、📊 談數據、⚠️ 談提醒），能讓讀者更快掃描重點。</li>
-        <li><strong>清單條列用統一符號：</strong>同一組清單建議固定使用同一種標記（例如全用 ✅ 或 🔹），畫面會比每行換不同圖案更整齊。</li>
-        <li><strong>保留適度留白：</strong>每段文字穿插 1～2 個即可，避免一句話塞滿多個符號，才能兼顧閱讀舒適度與專業感。</li>
-      </ul>
-    </section>
+    <div class="card">
+      <h1 data-i18n="emojiH1">😀 Emoji 大全一鍵複製</h1>
+      <p class="sub" data-i18n="emojiDesc">點一下任一 Emoji 即可複製到剪貼簿，適合貼文、筆記、聊天與待辦清單分類。</p>
+      <div class="toast" id="copyToast"></div>
+      <div id="emojiSections"></div>
+    </div>
   </main>
 
-  <div class="toast" id="toast">已複製！</div>
-
+  <script src="/i18n.js"></script>
   <script>
-    const EMOJI_DATA = [
-      // 表情
-      { char: "😀", name: "開心微笑", cat: "表情", keys: "笑 開心 愉快 smile" },
-      { char: "😂", name: "笑哭了", cat: "表情", keys: "大笑 笑哭 幽默 joy" },
-      { char: "🥹", name: "感動含淚", cat: "表情", keys: "感動 謝謝 哭哭" },
-      { char: "🥰", name: "愛心笑臉", cat: "表情", keys: "喜歡 愛心 幸福 love" },
-      { char: "😎", name: "墨鏡帥氣", cat: "表情", keys: "酷 墨鏡 自信 cool" },
-      { char: "🤔", name: "思考中", cat: "表情", keys: "思考 疑問 想想 think" },
-      { char: "🥳", name: "慶祝派對", cat: "表情", keys: "慶祝 生日 恭喜 party" },
-      { char: "😭", name: "大哭", cat: "表情", keys: "哭 難過 崩潰 cry" },
-      { char: "🤯", name: "震撼驚訝", cat: "表情", keys: "驚訝 爆炸 震驚" },
-      { char: "😴", name: "想睡覺", cat: "表情", keys: "睡覺 累 晚安 sleep" },
-      // 手勢
-      { char: "👍", name: "按讚很棒", cat: "手勢", keys: "讚 好 同意 推薦 ok" },
-      { char: "👏", name: "拍手鼓掌", cat: "手勢", keys: "拍手 鼓掌 恭喜 clap" },
-      { char: "🙏", name: "感謝拜託", cat: "手勢", keys: "謝謝 感謝 拜託 祈禱" },
-      { char: "🤝", name: "握手合作", cat: "手勢", keys: "合作 握手 成交" },
-      { char: "✌️", name: "勝利比耶", cat: "手勢", keys: "耶 勝利 比二" },
-      { char: "💪", name: "加油努力", cat: "手勢", keys: "加油 肌肉 力量 努力" },
-      { char: "👌", name: "沒問題OK", cat: "手勢", keys: "ok 可以 沒問題" },
-      { char: "👉", name: "向右指引", cat: "手勢", keys: "看這裡 箭頭 右邊" },
-      // 理財工作
-      { char: "💰", name: "錢袋理財", cat: "理財工作", keys: "錢 財富 存款 預算 money" },
-      { char: "💳", name: "信用卡", cat: "理財工作", keys: "刷卡 信用卡 付款 分期" },
-      { char: "🧾", name: "收據帳單", cat: "理財工作", keys: "帳單 明細 發票 對帳" },
-      { char: "📊", name: "統計圖表", cat: "理財工作", keys: "數據 報表 分析 成長" },
-      { char: "🧮", name: "算盤試算", cat: "理財工作", keys: "計算 試算 算帳" },
-      { char: "💼", name: "公事包職場", cat: "理財工作", keys: "工作 上班 職場 商業" },
-      { char: "💻", name: "筆記型電腦", cat: "理財工作", keys: "電腦 寫程式 遠距工作" },
-      { char: "📝", name: "筆記備忘", cat: "理財工作", keys: "筆記 紀錄 清單 寫作" },
-      { char: "📅", name: "行事曆日期", cat: "理財工作", keys: "日曆 日期 排程 提醒" },
-      { char: "🎯", name: "目標重點", cat: "理財工作", keys: "目標 精準 重點" },
-      // 美食生活
-      { char: "☕", name: "熱咖啡", cat: "美食生活", keys: "咖啡 下午茶 提神 coffee" },
-      { char: "🧋", name: "珍珠奶茶", cat: "美食生活", keys: "珍奶 手搖飲 飲料" },
-      { char: "🍜", name: "熱湯麵食", cat: "美食生活", keys: "拉麵 麵 美食 午餐" },
-      { char: "🍱", name: "便當餐盒", cat: "美食生活", keys: "便當 午餐 外食" },
-      { char: "🍰", name: "甜點蛋糕", cat: "美食生活", keys: "蛋糕 甜點 生日" },
-      { char: "🏠", name: "居家房屋", cat: "美食生活", keys: "家 租屋 房子 居家" },
-      { char: "⚡", name: "電力水電", cat: "美食生活", keys: "電費 閃電 快速 能量" },
-      { char: "🛍️", name: "購物袋", cat: "美食生活", keys: "購物 消費 買東西" },
-      // 旅遊自然
-      { char: "✈️", name: "飛機出國", cat: "旅遊自然", keys: "飛機 旅遊 出國 機票" },
-      { char: "🧳", name: "行李箱", cat: "旅遊自然", keys: "行李 自由行 旅行" },
-      { char: "🗺️", name: "地圖導航", cat: "旅遊自然", keys: "地圖 路線 規劃" },
-      { char: "🚆", name: "高鐵火車", cat: "旅遊自然", keys: "火車 高鐵 交通 通勤" },
-      { char: "☀️", name: "晴天太陽", cat: "旅遊自然", keys: "太陽 晴天 天氣" },
-      { char: "🌈", name: "彩虹", cat: "旅遊自然", keys: "彩虹 希望 美好" },
-      { char: "🌿", name: "綠葉植物", cat: "旅遊自然", keys: "植物 自然 療癒 環保" },
-      { char: "🔥", name: "熱門火焰", cat: "旅遊自然", keys: "火 熱門 推薦 爆款" },
-      // 符號標記
-      { char: "✅", name: "綠色打勾", cat: "符號標記", keys: "打勾 完成 正確 確認" },
-      { char: "❌", name: "紅色叉叉", cat: "符號標記", keys: "錯誤 叉叉 取消 不行" },
-      { char: "⚠️", name: "警告提醒", cat: "符號標記", keys: "注意 警告 提醒 陷阱" },
-      { char: "💡", name: "靈感提示", cat: "符號標記", keys: "燈泡 靈感 技巧 想法" },
-      { char: "📌", name: "圖釘置頂", cat: "符號標記", keys: "重點 釘選 置頂 備註" },
-      { char: "❤️", name: "紅色愛心", cat: "符號標記", keys: "愛心 喜歡 紅心 heart" },
-      { char: "✨", name: "閃亮亮點", cat: "符號標記", keys: "星星 閃亮 重點 新功能" },
-      { char: "🔒", name: "安全鎖頭", cat: "符號標記", keys: "隱私 安全 鎖定 保護" },
-      { char: "📢", name: "擴音公告", cat: "符號標記", keys: "公告 通知 喇叭 宣傳" },
-      { char: "🎁", name: "禮物驚喜", cat: "符號標記", keys: "禮物 優惠 贈品 驚喜" }
+    let currentLang = getSiteLang();
+    let lastCopiedEmoji = "";
+
+    const EMOJI_GROUPS = [
+      { titleKey: "emojiCatFace", list: ["😀", "😄", "😁", "🙂", "😊", "🤩", "🤔", "😅", "🙌", "🎉"] },
+      { titleKey: "emojiCatHand", list: ["👍", "👎", "👏", "🙏", "🤝", "✌️", "👌", "💪", "👀", "✍️"] },
+      { titleKey: "emojiCatWork", list: ["📌", "📅", "⏰", "📝", "📚", "💡", "🧰", "✈️", "🏠", "✅"] },
+      { titleKey: "emojiCatMoney", list: ["💰", "💳", "🧾", "📊", "📈", "⚖️", "🧮", "🎯", "🛡️", "🔔"] }
     ];
 
-    let currentCat = "ALL";
-    let keyword = "";
-    let recentEmojis = JSON.parse(localStorage.getItem("recent_emojis") || "[]");
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
-    }
-
-    function copyText(text, label) {
+    function copyEmoji(em) {
+      lastCopiedEmoji = em;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      } else {
-        const tmp = document.createElement("textarea");
-        tmp.value = text;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        document.body.removeChild(tmp);
+        navigator.clipboard.writeText(em).catch(() => {});
       }
-      showToast(label || `已複製 ${text}`);
+      document.getElementById("copyToast").textContent = tr(currentLang, "emojiCopied", { emoji: em });
     }
 
-    function saveRecent(char) {
-      recentEmojis = [char, ...recentEmojis.filter(c => c !== char)].slice(0, 12);
-      localStorage.setItem("recent_emojis", JSON.stringify(recentEmojis));
-      renderRecent();
-    }
-
-    function renderRecent() {
-      const wrap = document.getElementById("recentWrap");
-      const list = document.getElementById("recentList");
-      if (recentEmojis.length === 0) {
-        wrap.style.display = "none";
-        return;
-      }
-      wrap.style.display = "flex";
-      list.innerHTML = recentEmojis.map(c => `<button type="button" class="recent-chip" onclick="selectEmoji('${c}')">${c}</button>`).join("");
-    }
-
-    function selectEmoji(char) {
-      copyText(char, `已複製 ${char}`);
-      const combo = document.getElementById("comboInput");
-      combo.value += char;
-      saveRecent(char);
-    }
-
-    function copyCombo() {
-      const val = document.getElementById("comboInput").value;
-      if (!val) {
-        showToast("組合列目前是空的喔！");
-        return;
-      }
-      copyText(val, `已複製整排：${val}`);
-    }
-
-    function clearCombo() {
-      document.getElementById("comboInput").value = "";
-    }
-
-    function renderGrid() {
-      const grid = document.getElementById("emojiGrid");
-      const q = keyword.trim().toLowerCase();
-      const filtered = EMOJI_DATA.filter(item => {
-        const matchCat = currentCat === "ALL" || item.cat === currentCat;
-        const matchKey = !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.keys.toLowerCase().includes(q) ||
-          item.char.includes(q);
-        return matchCat && matchKey;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:24px;">🔍 找不到符合的 Emoji，試試別的關鍵字吧！</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => `
-        <div class="emoji-card" onclick="selectEmoji('${item.char}')" title="點擊複製 ${item.name}">
-          <span class="emoji-char">${item.char}</span>
-          <span class="emoji-name">${item.name}</span>
+    function renderEmojis() {
+      document.getElementById("emojiSections").innerHTML = EMOJI_GROUPS.map(g => `
+        <h2>${tr(currentLang, g.titleKey)}</h2>
+        <div class="grid">
+          ${g.list.map(em => `<button type="button" class="emoji-btn" onclick="copyEmoji('${em}')">${em}</button>`).join("")}
         </div>
       `).join("");
+      if (lastCopiedEmoji) {
+        document.getElementById("copyToast").textContent = tr(currentLang, "emojiCopied", { emoji: lastCopiedEmoji });
+      }
     }
 
-    document.getElementById("catGroup").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("cat-btn")) return;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      currentCat = e.target.dataset.cat;
-      renderGrid();
-    });
+    function onSiteLangChange(lang) {
+      currentLang = setSiteLang(lang);
+      applySiteI18n(currentLang);
+      renderEmojis();
+    }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      keyword = e.target.value;
-      renderGrid();
-    });
-
-    renderRecent();
-    renderGrid();
+    applySiteI18n(currentLang);
+    renderEmojis();
   </script>
 </body>
 </html>
