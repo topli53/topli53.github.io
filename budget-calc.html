@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🗺️ 旅遊與日常預算試算｜硬成本、日額花費與彈性預備金</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.75; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .nav-wrap { max-width: 860px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-size: 18px; font-weight: 800; color: #0f172a; text-decoration: none; }
+    .nav-links a { color: #334155; text-decoration: none; font-weight: 600; font-size: 14px; margin-left: 12px; }
+    main { max-width: 860px; margin: 28px auto 48px; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 26px; }
+    h1 { margin: 0 0 6px; font-size: 25px; color: #0f172a; }
+    .sub { margin: 0 0 18px; color: #64748b; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 14px; font-weight: 700; margin-top: 10px; color: #334155; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 18px; padding: 10px 18px; background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .result { margin-top: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; }
+    .row:last-child { border-bottom: 0; font-weight: 800; color: #059669; font-size: 17px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">💡 生活帳務與決策筆記</a>
+      <nav class="nav-links">
+        <a href="/">📚 首頁</a>
+        <a href="/sub-calc.html">🧮 訂閱分期</a>
+        <a href="/split-calc.html">⚖️ 費用分攤</a>
+        <a href="/age-calc.html">🎂 年齡計算</a>
+        <a href="/emoji-picker.html">😀 Emoji</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>🗺️ 旅遊與日常預算試算</h1>
+      <p class="sub">先抓出交通住宿等硬成本與每日餐飲交通，再加上彈性預備金，降低出遊超支機率。</p>
+
+      <div class="grid">
+        <div>
+          <label for="days">旅遊／規劃天數（天）</label>
+          <input id="days" type="number" value="4" min="1" max="90" step="1" />
+        </div>
+        <div>
+          <label for="fixedCost">固定硬成本總額（元，機票/車票/住宿/保險）</label>
+          <input id="fixedCost" type="number" value="14000" min="0" step="100" />
+        </div>
+        <div>
+          <label for="dailyFood">預估每日餐飲與點心（元/天）</label>
+          <input id="dailyFood" type="number" value="1200" min="0" step="50" />
+        </div>
+        <div>
+          <label for="dailyTrans">預估每日市內交通與門票（元/天）</label>
+          <input id="dailyTrans" type="number" value="600" min="0" step="50" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="bufferPct">彈性預備金比例（%，建議 10%～15%）</label>
+          <input id="bufferPct" type="number" value="15" min="0" max="100" step="5" />
+        </div>
+      </div>
+
+      <button type="button" onclick="calcBudget()">立即估算總預算</button>
+      <div class="result" id="budgetResult"></div>
+    </div>
+  </main>
+
+  <script>
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    function calcBudget() {
+      const days = Math.max(1, Number(document.getElementById("days").value) || 1);
+      const fixedCost = Number(document.getElementById("fixedCost").value) || 0;
+      const dailyFood = Number(document.getElementById("dailyFood").value) || 0;
+      const dailyTrans = Number(document.getElementById("dailyTrans").value) || 0;
+      const bufferPct = Math.max(0, Number(document.getElementById("bufferPct").value) || 0);
+
+      const variableTotal = days * (dailyFood + dailyTrans);
+      const subtotal = fixedCost + variableTotal;
+      const buffer = subtotal * (bufferPct / 100);
+      const grandTotal = subtotal + buffer;
+
+      document.getElementById("budgetResult").innerHTML = `
+        <div class="row"><span>固定硬成本</span><span>${fmt(fixedCost)}</span></div>
+        <div class="row"><span>${days} 天餐飲與交通小計</span><span>${fmt(variableTotal)}</span></div>
+        <div class="row"><span>彈性預備金（${bufferPct}%）</span><span>${fmt(buffer)}</span></div>
+        <div class="row"><span>建議準備總預算</span><span>${fmt(grandTotal)}</span></div>
+      `;
+    }
+    calcBudget();
+  </script>
+</body>
+</html>
