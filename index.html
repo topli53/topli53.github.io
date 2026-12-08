@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>薪資實領快速試算｜扣款估算、薪資單核對與常見問題</title>
+  <title>薪資實領快速試算｜扣款估算、級距概念與薪資單對帳指南</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
   <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; line-height: 1.75; color: #1f2937; background: #ffffff; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 820px; margin: 40px auto; padding: 0 16px; line-height: 1.78; color: #1f2937; background: #ffffff; }
     h1 { margin-bottom: 8px; }
-    h2 { margin-top: 32px; margin-bottom: 12px; font-size: 21px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
-    h3 { margin-top: 18px; margin-bottom: 6px; font-size: 17px; color: #111827; }
+    h2 { margin-top: 34px; margin-bottom: 12px; font-size: 21px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    h3 { margin-top: 20px; margin-bottom: 6px; font-size: 17px; color: #111827; }
     .tool-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
     .tool-btn { display: inline-block; padding: 9px 14px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; }
     .tool-btn:hover { background: #dbeafe; }
@@ -38,7 +38,7 @@
 </head>
 <body>
   <h1>薪資實領快速試算</h1>
-  <p>輸入月薪總額與預估扣款比例或固定金額，快速估算每月大約實領金額，方便日常預算規劃與薪資單對帳。</p>
+  <p>輸入月薪總額與預估扣款比例或固定金額，快速估算每月大約實領金額，並提供薪資單核對步驟、常見扣款陷阱與投保級距概念參考。</p>
 
   <div class="tool-bar" aria-label="其他試算工具">
     <a class="tool-btn" href="/overtime-calc.html">時薪與加班費試算 →</a>
@@ -76,6 +76,23 @@
     <div class="result-row"><span>其他固定扣款</span><span id="rOther">-$0</span></div>
     <div class="result-row total"><span>預估實領金額</span><span id="rNet">$43,155</span></div>
   </div>
+
+  <h2>為什麼「投保級距」跟「總薪資」不是同一件事？</h2>
+  <p>許多上班族在算實領薪水時，最容易直接拿「每月拿到的總薪資」乘上保費比例。實務上，勞保與健保是依照主管機關公告的<strong>投保薪資分級表</strong>對應級距計算，而不是直接對所有名目一體適用：</p>
+  <ul>
+    <li><strong>級距跳動不是連續的：</strong>薪資在某個區間內調整時，投保級距可能落在同一級或跳到下一級，因此保費不會每多一塊錢就線性增加。</li>
+    <li><strong>高低薪都有上下限概念：</strong>投保薪資分級表設有上下限級距，高薪族群在特定級距以上時，保費不會無限隨薪資往上疊加。</li>
+    <li><strong>薪資結構拆分的影響：</strong>公司若將部分金額列為特定津貼或獎金，可能影響投保金額認定或二代健保補充保費的計算基準，實際仍以法規與公司薪資制度為準。</li>
+  </ul>
+
+  <h2>薪資單常見扣款異常與核對重點</h2>
+  <p>每月發薪日對帳時，如果發現實領金額跟預期落差較大，可以先照以下清單排查常見原因：</p>
+  <ul>
+    <li><strong>眷屬依附人數變動：</strong>健保自付額會隨依附眷屬人數增加（通常以一定人數為上限），家人轉入或轉出依附時，當月或次月扣款可能出現變化。</li>
+    <li><strong>請假、遲到與扣薪規則：</strong>事假、病假、家庭照顧假或遲到扣款，各家公司計算基數與扣款方式不同，核對時應先看考勤紀錄與出勤明細。</li>
+    <li><strong>獎金與補充保費門檻：</strong>年終、績效獎金或符合規定的所得項目，若單筆或累計達到扣繳門檻，可能產生補充保費或所得稅扣繳。</li>
+    <li><strong>離到職當月折算：</strong>非完整月份在職時，薪資與部分扣款可能按實際在職日數或計薪天數折算，不能直接拿整月標準套用。</li>
+  </ul>
 
   <h2>拿到薪資單後怎麼快速對帳？</h2>
   <p>很多人拿到薪資單時只看最後一行的「實領金額」，其實只要花 3 分鐘分四段核對，就能很快看出有沒有少算或多扣：</p>
