@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>薪資實領快速試算｜扣款估算、試算範例與常見問題</title>
+  <title>薪資實領快速試算｜扣款估算、薪資單核對與常見問題</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3138841542076920" crossorigin="anonymous"></script>
   <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.7; color: #1f2937; background: #ffffff; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; line-height: 1.75; color: #1f2937; background: #ffffff; }
     h1 { margin-bottom: 8px; }
-    h2 { margin-top: 28px; margin-bottom: 10px; font-size: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    h2 { margin-top: 32px; margin-bottom: 12px; font-size: 21px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    h3 { margin-top: 18px; margin-bottom: 6px; font-size: 17px; color: #111827; }
     .tool-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
     .tool-btn { display: inline-block; padding: 9px 14px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; }
     .tool-btn:hover { background: #dbeafe; }
@@ -30,7 +31,8 @@
     .faq-q { font-weight: 700; color: #111827; margin-bottom: 4px; }
     .faq-a { margin: 0; color: #374151; font-size: 15px; }
     .note-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 16px 20px; margin: 18px 0; font-size: 14px; color: #4b5563; }
-    ul { padding-left: 20px; }
+    .footer-box { background: #f3f4f6; border-radius: 10px; padding: 18px 20px; margin-top: 24px; font-size: 14px; color: #374151; }
+    ul, ol { padding-left: 22px; }
     li { margin-bottom: 6px; }
   </style>
 </head>
@@ -74,6 +76,25 @@
     <div class="result-row"><span>其他固定扣款</span><span id="rOther">-$0</span></div>
     <div class="result-row total"><span>預估實領金額</span><span id="rNet">$43,155</span></div>
   </div>
+
+  <h2>拿到薪資單後怎麼快速對帳？</h2>
+  <p>很多人拿到薪資單時只看最後一行的「實領金額」，其實只要花 3 分鐘分四段核對，就能很快看出有沒有少算或多扣：</p>
+  <ol>
+    <li><strong>先對「應發總額」：</strong>確認底薪、職務津貼、伙食津貼與當月加班費加總起來，是否跟談好的薪資條件或出勤紀錄一致。</li>
+    <li><strong>再看「法定扣款（勞保、健保、自提勞退）」：</strong>對照投保級距與自己是否有眷屬依附、是否有申請個人自願提繳勞退，確認不會出現莫名其妙暴增的扣款。</li>
+    <li><strong>檢查「公司內部或當月異動扣款」：</strong>例如遲到／事病假扣款、職工福利金、團保或預支扣回，遇到不熟悉的項目先向人資或帳務確認名目。</li>
+    <li><strong>最後核對「銀行入帳金額」：</strong>拿薪資單的實領數字跟網銀實際入帳金額比對，確認匯款日期與金額完全吻合。</li>
+  </ol>
+
+  <h2>常見薪資情境拆解</h2>
+  <h3>1. 底薪＋伙食津貼合併看月薪時，扣款會怎麼影響？</h3>
+  <p>實務上有些公司會把月薪拆成「本薪＋伙食津貼」或「底薪＋獎金」。若公司採免稅額度內伙食津貼設計，或投保級距落在不同區間，實際扣款金額未必等於「總月薪 × 固定百分比」。建議先用預設比例抓一個大方向，再拿當月薪資單反推自己實際的扣款習慣。</p>
+
+  <h3>2. 加班多、獎金高的月份，為什麼扣款看起來變多？</h3>
+  <p>當月若有較多加班費或發放獎金，除了應發金額提高之外，部分公司計算扣款或遇到特定所得條件時，可能產生額外扣項或補充保費情境。如果想知道加班時數大概能多賺多少，可以直接點上方「時薪與加班費試算 →」另外算一輪。</p>
+
+  <h3>3. 轉職、調薪或剛滿試用期當月怎麼估？</h3>
+  <p>年中調薪或到職／離職當月如果不是完整月份，薪資單通常會按實際在職天數或計薪天數折算，投保級距也可能在次月才調整。這類月份最適合先把「完整一個月的基準」算出來，再按比例做初步參考。</p>
 
   <h2>常見扣款說明</h2>
   <p>台灣上班族每月薪資單上常見的扣款項目，通常包含法定社會保險自付額與公司內部或特定情境扣款：</p>
@@ -145,6 +166,13 @@
   <div class="note-box">
     <p style="margin-top: 0;"><strong>試算僅供參考：</strong>本網頁提供的計算結果為簡化估算模型，未逐一對應最新勞保／健保投保薪資分級表、眷屬人數、補充保費、所得稅扣繳或個別企業薪資制度。實際發放金額請以公司正式薪資單及主管機關最新公告為準。</p>
     <p style="margin-bottom: 0;"><strong>本機運算不留存資料：</strong>所有輸入數字與試算皆在你的瀏覽器本機端即時計算，不會將你輸入的薪資金額上傳或儲存至本工具伺服器。</p>
+  </div>
+
+  <div class="footer-box">
+    <h3 style="margin-top: 0;">關於本站與聯絡方式</h3>
+    <p style="margin: 6px 0;">本網站由個人開發維護，提供日常薪資實領、加班費與年終／特休折現的純前端快速估算工具，免註冊、不需安裝程式。</p>
+    <p style="margin: 6px 0;"><strong>隱私與廣告說明：</strong>計算機輸入資料僅在瀏覽器本機運算；若網站通過廣告審核並顯示廣告，第三方廣告服務可能會使用 Cookie 或類似技術提供相關廣告與成效統計。</p>
+    <p style="margin: 6px 0 0;"><strong>問題回報／聯絡信箱：</strong>若發現計算邏輯或文字說明有誤，歡迎來信至 <code>tsunghsien1012@gmail.com</code>。</p>
   </div>
 
   <script>
